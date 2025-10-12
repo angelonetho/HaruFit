@@ -19,7 +19,7 @@ struct ContentView: View {
         if presentPlayer {
             
             ZStack {
-                StripedBackground()
+                Color.white
                     .ignoresSafeArea()
                 
                 PlayerView(presentPlayer: $presentPlayer)

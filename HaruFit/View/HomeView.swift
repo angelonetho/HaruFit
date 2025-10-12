@@ -50,44 +50,44 @@ struct HomeView: View {
                         LazyVStack(spacing: 16) {
                             
                             Button() {
-                                hideView.toggle()
+                                hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                                     
-                                    presentPlayer.toggle()
+                                    presentPlayer = true
                                 }
                             } label: {
                                 ContentCardComponent()
                             }
                             
                             Button() {
-                                hideView.toggle()
+                                hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                                     
-                                    presentPlayer.toggle()
+                                    presentPlayer = true
                                 }
                             } label: {
                                 ContentCardComponent(imageName: "Mockup2")
                             }
                             
                             Button() {
-                                hideView.toggle()
+                                hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                                     
-                                    presentPlayer.toggle()
+                                    presentPlayer = true
                                 }
                             } label: {
                                 ContentCardComponent(imageName: "Mockup3")
                             }
                             
                             Button() {
-                                hideView.toggle()
+                                hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                                     
-                                    presentPlayer.toggle()
+                                    presentPlayer = true
                                 }
                             } label: {
                                 ContentCardComponent(imageName: "Mockup4")

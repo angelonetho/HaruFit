@@ -9,8 +9,10 @@ import SwiftUI
 
 struct PlayerView: View {
     
-    @State var cycles : Int = 6
-    @State var minutes : Int = 2
+    @State private var cycles : Int = 6
+    @State private var minutes : Int = 2
+    @State private var showSessionEnding: Bool = true
+    
     @Binding var presentPlayer: Bool
     
     var body: some View {
@@ -187,6 +189,10 @@ struct PlayerView: View {
                 }
                 
                 Spacer()
+            }
+            
+            if (showSessionEnding) {
+                SessionEndingView(presentPlayer: $presentPlayer)
             }
             
         }
