@@ -10,72 +10,38 @@ import SwiftUI
 struct ContentView: View {
     
     @State private var opacity = 0.0
+    @State private var hideView = false
+    @State private var circleSize: CGFloat = 1000
+    @State private var presentPlayer: Bool = false
     
     var body: some View {
         
-        ZStack {
-            StripedBackground()
-                .ignoresSafeArea()
+        if presentPlayer {
             
-            ScrollView() {
-                VStack(spacing: 24) {
-                    WelcomeCardPillComponent()
-                        .frame(height: 48)
-                    
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Sua sequência")
-                            .font(
-                                Font.system(size: 24, weight: .semibold, design: .rounded)
-                            )
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
-                            .padding(.horizontal, 5)
-                        
-                        StreakCardComponent()
-                        
-                    }
+            ZStack {
+                StripedBackground()
+                    .ignoresSafeArea()
+                
+                PlayerView(presentPlayer: $presentPlayer)
                     .opacity(opacity)
-                    
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("Técnicas de respiração")
-                            .font(
-                                Font.system(size: 24, weight: .semibold, design: .rounded)
-                            )
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
-                            .padding(.horizontal, 5)
+                    .onAppear() {
+                        opacity = 0.0
                         
-                        LazyVStack(spacing: 16) {
-                            ContentCardComponent()
-                            ContentCardComponent(imageName: "Mockup2")
-                            ContentCardComponent(imageName: "Mockup3")
-                            ContentCardComponent(imageName: "Mockup4")
+                        withAnimation(.easeInOut(duration: 0.7)) {
+                            opacity = 1.0
                         }
                     }
-                    .opacity(opacity)
-                }
-                .padding(16)
-                .onAppear() {
-                    withAnimation(.easeInOut(duration: 0.7)) {
-                        opacity = 1.0
-                    }
-                }
+                
             }
             
-            LinearGradient(
-                stops: [
-                    Gradient.Stop(color: .white, location: 0.00),
-                    Gradient.Stop(color: Color(red: 0.85, green: 0.85, blue: 0.85).opacity(0), location: 0.10),
-                    Gradient.Stop(color: Color(red: 0.85, green: 0.85, blue: 0.85).opacity(0), location: 0.90),
-                    Gradient.Stop(color: .white, location: 1.00),
-                ],
-                startPoint: UnitPoint(x: 0.5, y: 0),
-                endPoint: UnitPoint(x: 0.5, y: 1)
-            )
-            .allowsHitTesting(false)
-            .ignoresSafeArea()
+            
+        } else {
+            HomeView(presentPlayer: $presentPlayer)
+        
         }
         
+        
     }
-    
 }
 
 #Preview {

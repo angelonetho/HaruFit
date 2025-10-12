@@ -8,6 +8,11 @@
 import SwiftUI
 
 struct PlayerView: View {
+    
+    @State var cycles : Int = 6
+    @State var minutes : Int = 2
+    @Binding var presentPlayer: Bool
+    
     var body: some View {
         ZStack {
             StripedBackground()
@@ -15,12 +20,58 @@ struct PlayerView: View {
             
             VStack(alignment: .center ,spacing: 0) {
                 
-                Text("Foco")
-                    .font(
-                        Font.system(size: 32, weight: .bold, design: .rounded)
-                    )
-                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
-                    .padding(.top, 24)
+                
+                    
+                    ZStack {
+                        HStack() {
+                            Button(action: {
+                                withAnimation(.easeInOut(duration: 0.4)) {
+                                    presentPlayer = false
+                                }
+                            }) {
+                                Image("SmallButton")
+                                    .resizable()
+                                    .frame(width: 48, height: 48)
+                                    .padding(.bottom, -8)
+                                    .overlay(
+                                        Image(systemName: "xmark")
+                                            .font(.system(size: 16, weight: .medium, design: .rounded))
+                                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.50))
+                                            
+                                        
+                                        
+                                    )
+                            }
+                            
+                            Spacer()
+                        }
+                        
+                        Text("Foco")
+                            .font(
+                                Font.system(size: 32, weight: .bold, design: .rounded)
+                            )
+                            .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            
+                    }
+                    .padding(24)
+       
+                    
+                    
+                    
+                    
+                    
+                   
+                        
+                        
+                        
+                        
+                        
+                        
+                    
+                    
+                    
+                
+                
                 
                 Spacer()
                     .frame(height: 128)
@@ -31,14 +82,24 @@ struct PlayerView: View {
                 
                 VStack(spacing: 8) {
                     HStack(spacing: 24) {
-                        Image("SmallButton")
-                            .frame(width: 52, height: 52)
-                            .padding(.bottom, -8)
-                            .overlay(
-                                Image(systemName: "minus")
-                                    .font(.system(size: 24, weight: .black, design: .rounded))
-                                    .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
-                            )
+                        Button(action: {
+                            if (cycles - 1 != 0) {
+                                self.cycles -= 1
+                            }
+                        }) {
+                            Image("SmallButton")
+                                .frame(width: 52, height: 52)
+                                .padding(.bottom, -8)
+                                .overlay(
+                                    Image(systemName: "minus")
+                                        .font(.system(size: 24, weight: .black, design: .rounded))
+                                        .foregroundColor(cycles == 1 ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                                    
+                                    
+                                )
+                            
+                            
+                        }
                         
                         Circle()
                             .strokeBorder(Color(red: 1, green: 0.53, blue: 0.97), lineWidth: 2)
@@ -50,7 +111,7 @@ struct PlayerView: View {
                             .frame(width: 192, height: 192)
                             .overlay(
                                 VStack {
-                                    Text("6")
+                                    Text("\(cycles)")
                                         .font(Font.system(size: 40, weight: .black, design: .rounded))
                                     
                                     Text("ciclos")
@@ -60,14 +121,18 @@ struct PlayerView: View {
                             )
                         
                         
-                        Image("SmallButton")
-                            .frame(width: 52, height: 52)
-                            .padding(.bottom, -8)
-                            .overlay(
-                                Image(systemName: "plus")
-                                    .font(.system(size: 24, weight: .black, design: .rounded))
-                                    .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
-                            )
+                        Button(action: {
+                            self.cycles += 1
+                        }) {
+                            Image("SmallButton")
+                                .frame(width: 52, height: 52)
+                                .padding(.bottom, -8)
+                                .overlay(
+                                    Image(systemName: "plus")
+                                        .font(.system(size: 24, weight: .black, design: .rounded))
+                                        .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                                )
+                        }
                         
                         
                     }
@@ -105,15 +170,19 @@ struct PlayerView: View {
                             
                         )
                     
-                    Image("PinkButton")
-                        .frame(width: 123, height: 92)
-                        .padding(.bottom, -4)
-                        .padding(.top, 4)
-                        .overlay(
-                            Image(systemName: "play.fill")
-                                .font(.system(size: 32, weight: .bold, design: .rounded))
-                                .foregroundColor(.white)
-                        )
+                    Button(action: {
+                        
+                    }) {
+                        Image("PinkButton")
+                            .frame(width: 123, height: 92)
+                            .padding(.bottom, -4)
+                            .padding(.top, 4)
+                            .overlay(
+                                Image(systemName: "play.fill")
+                                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                            )
+                    }
                     
                 }
                 
@@ -125,5 +194,5 @@ struct PlayerView: View {
 }
 
 #Preview {
-    PlayerView()
+    PlayerView(presentPlayer: .constant(true))
 }
