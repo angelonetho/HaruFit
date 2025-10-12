@@ -6,13 +6,37 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		D93C1D1D2E9AF6F900AFB197 /* Chillax-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D93C1D1C2E9AF6F900AFB197 /* Chillax-Bold.otf */; };
+		D93C1D212E9AFC3A00AFB197 /* Chillax-Semibold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D93C1D202E9AFC3A00AFB197 /* Chillax-Semibold.otf */; };
+		D93C1D272E9B066D00AFB197 /* Chillax-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = D93C1D262E9B066D00AFB197 /* Chillax-Medium.otf */; };
+		D93C1D2D2E9B547600AFB197 /* Chillax-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D93C1D2C2E9B547600AFB197 /* Chillax-Regular.otf */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		D93C1D1C2E9AF6F900AFB197 /* Chillax-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chillax-Bold.otf"; sourceTree = "<group>"; };
+		D93C1D202E9AFC3A00AFB197 /* Chillax-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chillax-Semibold.otf"; sourceTree = "<group>"; };
+		D93C1D262E9B066D00AFB197 /* Chillax-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chillax-Medium.otf"; sourceTree = "<group>"; };
+		D93C1D2C2E9B547600AFB197 /* Chillax-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Chillax-Regular.otf"; sourceTree = "<group>"; };
 		D9823B722E9ADD3E00F1BA08 /* HaruFit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HaruFit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D9823B8B2E9AED4100F1BA08 /* Exceptions for "HaruFit" folder in "HaruFit" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D9823B712E9ADD3E00F1BA08 /* HaruFit */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		D9823B742E9ADD3E00F1BA08 /* HaruFit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D9823B8B2E9AED4100F1BA08 /* Exceptions for "HaruFit" folder in "HaruFit" target */,
+			);
 			path = HaruFit;
 			sourceTree = "<group>";
 		};
@@ -34,6 +58,10 @@
 			children = (
 				D9823B742E9ADD3E00F1BA08 /* HaruFit */,
 				D9823B732E9ADD3E00F1BA08 /* Products */,
+				D93C1D1C2E9AF6F900AFB197 /* Chillax-Bold.otf */,
+				D93C1D202E9AFC3A00AFB197 /* Chillax-Semibold.otf */,
+				D93C1D2C2E9B547600AFB197 /* Chillax-Regular.otf */,
+				D93C1D262E9B066D00AFB197 /* Chillax-Medium.otf */,
 			);
 			sourceTree = "<group>";
 		};
@@ -109,6 +137,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D93C1D272E9B066D00AFB197 /* Chillax-Medium.otf in Resources */,
+				D93C1D212E9AFC3A00AFB197 /* Chillax-Semibold.otf in Resources */,
+				D93C1D1D2E9AF6F900AFB197 /* Chillax-Bold.otf in Resources */,
+				D93C1D2D2E9B547600AFB197 /* Chillax-Regular.otf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,6 +288,7 @@
 				DEVELOPMENT_TEAM = 55F59NKZ5Z;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HaruFit/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +321,7 @@
 				DEVELOPMENT_TEAM = 55F59NKZ5Z;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = HaruFit/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

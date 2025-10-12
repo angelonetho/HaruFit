@@ -1,0 +1,68 @@
+//
+//  ContentCardComponent.swift
+//  HaruFit
+//
+//  Created by Angelo Andrioli Netho on 11/10/25.
+//
+
+import SwiftUI
+
+struct ContentCardComponent: View {
+    
+    var imageName: String = "Mockup1"
+    
+    var body: some View {
+        ZStack {
+            Image("ContentCardComponent")
+            
+            HStack(alignment: .top, spacing: 16) {
+                Rectangle()
+                    .foregroundColor(.clear)
+                    .frame(width: 123, height: 76)
+                    .background(
+                        Image(imageName)
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 123, height: 76)
+                            .clipped()
+                    )
+                    .cornerRadius(8)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 8)
+                            .inset(by: 0.5)
+                            .stroke(Color(red: 0.59, green: 0.59, blue: 0.59), lineWidth: 1)
+                    )
+                
+                VStack (alignment: .leading) {
+                    Text("Equílibrio")
+                        .font(
+                            Font.custom("Chillax Semibold", size: 16)
+                        )
+                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                    
+                    Text("Relaxe seu corpo e esteja mais plenamente presente")
+                        .font(
+                            Font.system(size: 13, weight: .medium, design: .rounded)
+                        )
+                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                }
+                
+                VStack {
+                    Spacer()
+                    Image("PinkArrow")
+                    Spacer()
+                }
+            }.padding()
+            
+            
+            
+        }
+        .frame(width: 361, height: 108)
+        .offset(y: 4)
+        
+    }
+}
+
+#Preview {
+    ContentCardComponent()
+}
