@@ -32,6 +32,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		D94309E82E9C8D0000612477 /* Audio */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Audio;
+			sourceTree = "<group>";
+		};
 		D9823B742E9ADD3E00F1BA08 /* HaruFit */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -56,6 +61,7 @@
 		D9823B692E9ADD3E00F1BA08 = {
 			isa = PBXGroup;
 			children = (
+				D94309E82E9C8D0000612477 /* Audio */,
 				D9823B742E9ADD3E00F1BA08 /* HaruFit */,
 				D9823B732E9ADD3E00F1BA08 /* Products */,
 				D93C1D1C2E9AF6F900AFB197 /* Chillax-Bold.otf */,
@@ -89,6 +95,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				D94309E82E9C8D0000612477 /* Audio */,
 				D9823B742E9ADD3E00F1BA08 /* HaruFit */,
 			);
 			name = HaruFit;

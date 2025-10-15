@@ -10,6 +10,8 @@ import SwiftUI
 struct ContentCardComponent: View {
     
     var imageName: String = "Mockup1"
+    var title: String = "Equílibrio"
+    var description: String = "Relaxe seu corpo e esteja mais plenamente presente"
     
     var body: some View {
         ZStack {
@@ -34,13 +36,14 @@ struct ContentCardComponent: View {
                     )
                 
                 VStack (alignment: .leading) {
-                    Text("Equílibrio")
+                    Text(title)
                         .font(
                             Font.custom("Chillax Semibold", size: 16)
                         )
                         .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
                     
-                    Text("Relaxe seu corpo e esteja mais plenamente presente")
+                    Text(description)
+                        .multilineTextAlignment(.leading)
                         .font(
                             Font.system(size: 13, weight: .medium, design: .rounded)
                         )
@@ -51,10 +54,10 @@ struct ContentCardComponent: View {
                     Spacer()
                     Image("PinkArrow")
                     Spacer()
+                    
                 }
+                
             }.padding()
-            
-            
             
         }
         .frame(width: 361, height: 108)

@@ -14,6 +14,8 @@ struct ContentView: View {
     @State private var circleSize: CGFloat = 1000
     @State private var presentPlayer: Bool = false
     
+    @State private var playerTitle: String = "Undefined"
+    
     var body: some View {
         
         if presentPlayer {
@@ -22,7 +24,7 @@ struct ContentView: View {
                 Color.white
                     .ignoresSafeArea()
                 
-                PlayerView(presentPlayer: $presentPlayer)
+                PlayerView(title: playerTitle, presentPlayer: $presentPlayer)
                     .opacity(opacity)
                     .onAppear() {
                         opacity = 0.0
@@ -31,15 +33,12 @@ struct ContentView: View {
                             opacity = 1.0
                         }
                     }
-                
             }
             
-            
         } else {
-            HomeView(presentPlayer: $presentPlayer)
-        
+            HomeView(presentPlayer: $presentPlayer, playerTitle: $playerTitle)
+            
         }
-        
         
     }
 }

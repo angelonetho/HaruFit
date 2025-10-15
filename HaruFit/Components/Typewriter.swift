@@ -49,6 +49,8 @@ struct Typewriter: View {
                 text = ""
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     type(sessionID: typingSessionID)
+                    
+                    AudioManager.shared.playSFX(named: "MenuButtonSound")
                 }
             }
     }

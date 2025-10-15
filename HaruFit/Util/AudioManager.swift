@@ -1,0 +1,172 @@
+//
+//  AudioManager.swift
+//  VisualNovelEngine
+//
+//  Created by Angelo Andrioli Netho on 18/04/25.
+//
+
+import Foundation
+import AVFoundation
+import UIKit
+
+class AudioManager {
+    static let shared = AudioManager()
+    
+    private var audioPlayer: AVAudioPlayer
+    private var sfxPlayer: AVAudioPlayer
+    private var specialSFXPlayer: AVAudioPlayer
+    private var tickPlayer: AVAudioPlayer
+    
+    private init() {
+        audioPlayer = AVAudioPlayer()
+        sfxPlayer = AVAudioPlayer()
+        specialSFXPlayer = AVAudioPlayer()
+        tickPlayer = AVAudioPlayer()
+        
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
+            try AVAudioSession.sharedInstance().setActive(true)
+            print("Audio session configured playback.")
+        } catch {
+            print("Failed to setup audio: \(error)")
+        }
+
+        
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            self.audioPlayer.pause()
+        }
+        
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            self.audioPlayer.play()
+        }
+    }
+    
+    func playSound(named: String) {
+        guard let url = Bundle.main.url(forResource: named, withExtension: "mp3") else {
+            print("Audio file not found")
+            return
+        }
+        
+        do {
+            try audioPlayer = AVAudioPlayer(contentsOf: url)
+            audioPlayer.play()
+            audioPlayer.numberOfLoops = -1
+            
+        } catch {
+            print("Error playing sound: \(error.localizedDescription)")
+        }
+        
+        
+    }
+    
+
+    
+    func playSFX(named: String) {
+        guard let url = Bundle.main.url(forResource: named, withExtension: "mp3") else {
+            print("Audio file not found")
+            return
+        }
+        
+        do {
+            try sfxPlayer = AVAudioPlayer(contentsOf: url)
+            sfxPlayer.volume = 2.0
+            sfxPlayer.play()
+        
+        } catch {
+            print("Error playing sound: \(error.localizedDescription)")
+        }
+    }
+    
+    func stopBGM(duration: TimeInterval = 2.0) {
+        var steps = 30
+        let interval = duration / Double(steps)
+        
+        Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { timer in
+            let newVolume = max(0, self.audioPlayer.volume - Float(1.0 / Float(steps)))
+            self.audioPlayer.volume = newVolume
+            steps-=1
+            
+            if steps<=0{
+                timer.invalidate()
+                self.audioPlayer.stop()
+                self.audioPlayer.volume = 1.0
+            }
+        }
+    }
+    
+    func playSpecialSFX(named: String, duration: TimeInterval, fadeOutDuration: TimeInterval = 1) {
+        guard let url = Bundle.main.url(forResource: named, withExtension: "mp3") else {
+            print("Audio file not found")
+            return
+        }
+        
+        let adjustedDuration = max(0, duration - 0.25)
+        
+        do {
+            try sfxPlayer = AVAudioPlayer(contentsOf: url)
+            sfxPlayer.volume = 1.0
+            sfxPlayer.play()
+            
+            // Agenda o fade out
+            let fadeStartTime = adjustedDuration - fadeOutDuration
+            if fadeStartTime > 0 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + fadeStartTime) {
+                    self.fadeOutAudio(player: self.sfxPlayer, duration: fadeOutDuration)
+                }
+            }
+            
+            // Para o som após o tempo total
+            DispatchQueue.main.asyncAfter(deadline: .now() + adjustedDuration) {
+                self.sfxPlayer.stop()
+            }
+            
+        } catch {
+            print("Error playing sound: \(error.localizedDescription)")
+        }
+    }
+
+    private func fadeOutAudio(player: AVAudioPlayer, duration: TimeInterval) {
+        let steps = 20 // quanto mais passos, mais suave
+        let delay = duration / Double(steps)
+        for i in 0..<steps {
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay * Double(i)) {
+                let newVolume = max(0, player.volume - (1.0 / Float(steps)))
+                player.volume = newVolume
+                if newVolume <= 0 {
+                    player.stop()
+                }
+            }
+        }
+    }
+
+    
+    // MARK: - Tick utilitário
+    func prepareTick(named: String = "tick", ext: String = "mp3", volume: Float = 0.9) {
+        guard let url = Bundle.main.url(forResource: named, withExtension: ext) else { return }
+        do {
+            try tickPlayer = AVAudioPlayer(contentsOf: url)
+            tickPlayer.volume = volume
+            tickPlayer.prepareToPlay()
+        } catch { print(error) }
+    }
+    
+    func playTickPulse() {
+        if tickPlayer.isPlaying { tickPlayer.currentTime = 0 }
+        tickPlayer.play()
+    }
+    
+    
+    
+    
+    
+    
+}
+

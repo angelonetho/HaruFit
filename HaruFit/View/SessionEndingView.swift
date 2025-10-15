@@ -17,11 +17,7 @@ struct SessionEndingView: View {
             Color.white.opacity(0.75)
                 .ignoresSafeArea()
             
-            
-            
             VStack(spacing: 16) {
-                
-                
                 
                 Image("ContentCardComponent")
                     .frame(width: 361)
@@ -35,25 +31,22 @@ struct SessionEndingView: View {
                             .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
                     )
                 
-                
-                
-                
-                
                 Text("Toque para continuar...")
                     .font(
                         Font.system(size: 16, weight: .medium, design: .rounded)
                     )
                     .multilineTextAlignment(.leading)
                     .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
-                
             }
-            
             
         }
         .onTapGesture {
             presentPlayer = false
+            
+            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+            
+            AudioManager.shared.playSFX(named: "Return")
         }
-        
     }
 }
 

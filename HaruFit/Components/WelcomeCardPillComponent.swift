@@ -3,7 +3,7 @@ import SwiftUI
 struct WelcomeCardPillComponent: View {
     @State private var isVisible = false
     @State private var glow = false
-    @State private var glowCount = 0  // contador de piscadas
+    @State private var glowCount = 0
     
     let message = "Bom dia, Angelo!"
     @State private var textSize: CGSize = .zero
@@ -44,7 +44,6 @@ struct WelcomeCardPillComponent: View {
                             isVisible = true
                         }
                     }
-                    
                     
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.75) {
                         blinkGlow(times: 2)

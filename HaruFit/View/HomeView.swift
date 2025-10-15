@@ -14,6 +14,7 @@ struct HomeView: View {
     @State private var circleSize: CGFloat = 1000
     
     @Binding var presentPlayer: Bool
+    @Binding var playerTitle: String
     
     
     var body: some View {
@@ -50,6 +51,12 @@ struct HomeView: View {
                         LazyVStack(spacing: 16) {
                             
                             Button() {
+                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                                
+                                playerTitle = "Equilíbrio"
+                                
+                                AudioManager.shared.playSFX(named: "Select")
+                                
                                 hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -61,6 +68,13 @@ struct HomeView: View {
                             }
                             
                             Button() {
+                                
+                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                                
+                                playerTitle = "Vigor"
+                                
+                                AudioManager.shared.playSFX(named: "Select")
+                                
                                 hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -68,10 +82,15 @@ struct HomeView: View {
                                     presentPlayer = true
                                 }
                             } label: {
-                                ContentCardComponent(imageName: "Mockup2")
+                                ContentCardComponent(imageName: "Mockup2", title: "Vigor", description: "Fortaleça seu corpo e restaure sua energia vital")
                             }
                             
                             Button() {
+                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                                playerTitle = "Foco"
+                                
+                                AudioManager.shared.playSFX(named: "Select")
+                                
                                 hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -79,10 +98,15 @@ struct HomeView: View {
                                     presentPlayer = true
                                 }
                             } label: {
-                                ContentCardComponent(imageName: "Mockup3")
+                                ContentCardComponent(imageName: "Mockup3", title: "Foco", description: "Concentre-se mais e melhore o seu desempenho")
                             }
                             
                             Button() {
+                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                                playerTitle = "Relaxamento"
+                                
+                                AudioManager.shared.playSFX(named: "Select")
+                                
                                 hideView = true
                                 
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
@@ -90,16 +114,18 @@ struct HomeView: View {
                                     presentPlayer = true
                                 }
                             } label: {
-                                ContentCardComponent(imageName: "Mockup4")
+                                ContentCardComponent(imageName: "Mockup4",
+                                                     title: "Relaxamento", description: "Acalme sua mente e alivie o estresse")
                             }
-                            
-                            
                         }
                     }
                     .opacity(opacity)
                 }
                 .padding(16)
                 .onAppear() {
+                    
+                    AudioManager.shared.playSound(named: "LazyAfternoons")
+                    
                     withAnimation(.easeInOut(duration: 0.7)) {
                         opacity = 1.0
                     }
@@ -149,5 +175,5 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(presentPlayer: .constant(false))
+    HomeView(presentPlayer: .constant(false), playerTitle: .constant("session"))
 }

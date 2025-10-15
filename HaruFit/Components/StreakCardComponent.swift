@@ -19,7 +19,7 @@ struct StreakCardComponent: View {
                         Text("Sequência de ")
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
-                        Text("196")
+                        Text("4")
                             .font(Font.custom("Chillax Bold", size: 24))
                             .foregroundStyle(
                                 LinearGradient(
@@ -44,25 +44,49 @@ struct StreakCardComponent: View {
                         Text("D")
                             .font(Font.system(size: 24, weight: .black, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
+                        ZStack {
+                            Image("PinkEllipse")
+                            
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(.white)
+                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
+                        }
                     }
                     VStack(spacing: 4) {
                         Text("S")
                             .font(Font.system(size: 24, weight: .black, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
+                        ZStack {
+                            Image("PinkEllipse")
+                            
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(.white)
+                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
+                        }
                     }
                     VStack(spacing: 4) {
                         Text("T")
                             .font(Font.system(size: 24, weight: .black, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
+                        ZStack {
+                            Image("PinkEllipse")
+                            
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(.white)
+                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
+                        }
                     }
                     VStack(spacing: 4) {
                         Text("Q")
                             .font(Font.system(size: 24, weight: .black, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
+                        ZStack {
+                            Image("PinkEllipse")
+                            
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(.white)
+                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
+                        }
                     }
                     VStack(spacing: 4) {
                         Text("Q")
@@ -82,7 +106,6 @@ struct StreakCardComponent: View {
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
                         Image("GreyEllipse")
                     }
-                    
                     
                 }
                 .padding(.vertical, 10)
