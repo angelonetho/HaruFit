@@ -240,6 +240,7 @@ struct PlayerView: View {
                                     }
                                 },
                                 onComplete: {
+                                    StreakStore.shared.recordCompletion()
                                     AudioManager.shared.playSFX(named: "SmallButtonFX")
                                     withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
                                         showSessionEnding = true
