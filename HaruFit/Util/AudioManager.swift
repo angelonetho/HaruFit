@@ -9,20 +9,20 @@ import Foundation
 import AVFoundation
 import UIKit
 
-class AudioManager {
+class AudioManager: NSObject, AVAudioPlayerDelegate {
     static let shared = AudioManager()
-    
+
     private var audioPlayer: AVAudioPlayer
-    private var sfxPlayer: AVAudioPlayer
+    private var sfxPlayers: [AVAudioPlayer] = []
     private var specialSFXPlayer: AVAudioPlayer
     private var tickPlayer: AVAudioPlayer
-    
-    private init() {
+
+    private override init() {
         audioPlayer = AVAudioPlayer()
-        sfxPlayer = AVAudioPlayer()
         specialSFXPlayer = AVAudioPlayer()
         tickPlayer = AVAudioPlayer()
-        
+        super.init()
+
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
             try AVAudioSession.sharedInstance().setActive(true)
@@ -76,13 +76,22 @@ class AudioManager {
         }
         
         do {
-            try sfxPlayer = AVAudioPlayer(contentsOf: url)
-            sfxPlayer.volume = 2.0
-            sfxPlayer.play()
-        
+            // Cada toque cria um player próprio, mantido vivo no pool `sfxPlayers`
+            // enquanto toca. Assim, toques rápidos sobrepõem os sons em vez de
+            // cortarem o anterior. O delegate remove o player ao terminar.
+            let player = try AVAudioPlayer(contentsOf: url)
+            player.delegate = self
+            player.volume = 2.0
+            sfxPlayers.append(player)
+            player.play()
+
         } catch {
             print("Error playing sound: \(error.localizedDescription)")
         }
+    }
+
+    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        sfxPlayers.removeAll { $0 === player }
     }
     
     func stopBGM(duration: TimeInterval = 2.0) {
