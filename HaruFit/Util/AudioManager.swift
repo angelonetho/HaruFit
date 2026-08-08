@@ -111,21 +111,24 @@ class AudioManager {
         let adjustedDuration = max(0, duration - 0.25)
         
         do {
-            try sfxPlayer = AVAudioPlayer(contentsOf: url)
-            sfxPlayer.volume = 1.0
-            sfxPlayer.play()
-            
+            // Usa um player dedicado para as pistas de respiração, separado do
+            // sfxPlayer usado pelos sons de botão (ex.: MenuButtonSound), para
+            // que um não interrompa o outro.
+            try specialSFXPlayer = AVAudioPlayer(contentsOf: url)
+            specialSFXPlayer.volume = 1.0
+            specialSFXPlayer.play()
+
             // Agenda o fade out
             let fadeStartTime = adjustedDuration - fadeOutDuration
             if fadeStartTime > 0 {
                 DispatchQueue.main.asyncAfter(deadline: .now() + fadeStartTime) {
-                    self.fadeOutAudio(player: self.sfxPlayer, duration: fadeOutDuration)
+                    self.fadeOutAudio(player: self.specialSFXPlayer, duration: fadeOutDuration)
                 }
             }
-            
+
             // Para o som após o tempo total
             DispatchQueue.main.asyncAfter(deadline: .now() + adjustedDuration) {
-                self.sfxPlayer.stop()
+                self.specialSFXPlayer.stop()
             }
             
         } catch {

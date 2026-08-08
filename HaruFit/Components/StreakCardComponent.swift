@@ -8,6 +8,12 @@
 import SwiftUI
 
 struct StreakCardComponent: View {
+
+    @ObservedObject private var store = StreakStore.shared
+
+    private var streak: Int { store.currentStreak }
+    private var daySuffix: String { streak == 1 ? "dia" : "dias" }
+
     var body: some View {
         ZStack(alignment: .center) {
             Image("StreakCardComponent")
@@ -19,7 +25,7 @@ struct StreakCardComponent: View {
                         Text("Sequência de ")
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
-                        Text("4")
+                        Text("\(streak)")
                             .font(Font.custom("Chillax Bold", size: 24))
                             .foregroundStyle(
                                 LinearGradient(
@@ -31,88 +37,56 @@ struct StreakCardComponent: View {
                                     endPoint: .trailing
                                 )
                             )
-                        Text(" dias")
+                        Text(" \(daySuffix)")
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
                     }
-                    
+
                     Spacer()
                 }
-                
+
                 HStack(spacing: 16) {
-                    VStack(spacing: 4) {
-                        Text("D")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        ZStack {
-                            Image("PinkEllipse")
-                            
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(.white)
-                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
-                        }
+                    ForEach(store.weekDays()) { day in
+                        DayCell(day: day)
                     }
-                    VStack(spacing: 4) {
-                        Text("S")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        ZStack {
-                            Image("PinkEllipse")
-                            
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(.white)
-                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
-                        }
-                    }
-                    VStack(spacing: 4) {
-                        Text("T")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        ZStack {
-                            Image("PinkEllipse")
-                            
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(.white)
-                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
-                        }
-                    }
-                    VStack(spacing: 4) {
-                        Text("Q")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        ZStack {
-                            Image("PinkEllipse")
-                            
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(.white)
-                                .font(Font.system(size: 16, weight: .bold, design: .rounded))
-                        }
-                    }
-                    VStack(spacing: 4) {
-                        Text("Q")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
-                    }
-                    VStack(spacing: 4) {
-                        Text("S")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
-                    }
-                    VStack(spacing: 4) {
-                        Text("S")
-                            .font(Font.system(size: 24, weight: .black, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
-                        Image("GreyEllipse")
-                    }
-                    
                 }
                 .padding(.vertical, 10)
-                
+
             }
             .padding()
             .frame(width: 361, height: 234)
+        }
+    }
+}
+
+private struct DayCell: View {
+    let day: StreakDay
+
+    /// Shared size for both the completed and empty circle so they render
+    /// identically and stay aligned regardless of the source asset's pixels.
+    private let circleSize: CGFloat = 33
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(day.label)
+                .font(Font.system(size: 24, weight: .black, design: .rounded))
+                .foregroundColor(
+                    Color(red: 0.31, green: 0.31, blue: 0.31)
+                        .opacity(day.isToday ? 1.0 : 0.5)
+                )
+
+            ZStack {
+                Image(day.isCompleted ? "PinkEllipse" : "GreyEllipse")
+                    .resizable()
+                    .frame(width: circleSize, height: circleSize)
+
+                if day.isCompleted {
+                    Image(systemName: "checkmark")
+                        .foregroundStyle(.white)
+                        .font(Font.system(size: 16, weight: .bold, design: .rounded))
+                }
+            }
+            .frame(width: circleSize, height: circleSize)
         }
     }
 }
