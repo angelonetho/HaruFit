@@ -12,7 +12,10 @@ struct HomeView: View {
     @State private var opacity = 0.0
     @State private var hideView = false
     @State private var circleSize: CGFloat = 1000
-    
+    @State private var showNamePrompt = false
+
+    @ObservedObject private var profile = UserProfileStore.shared
+
     @Binding var presentPlayer: Bool
     @Binding var selectedTechnique: BreathingTechnique
 
@@ -38,7 +41,7 @@ struct HomeView: View {
             
             ScrollView() {
                 VStack(spacing: 24) {
-                    WelcomeCardPillComponent()
+                    WelcomeCardPillComponent(showNamePrompt: $showNamePrompt)
                         .frame(height: 48)
                     
                     VStack(alignment: .leading, spacing: 12) {
@@ -84,9 +87,17 @@ struct HomeView: View {
                 .onAppear() {
                     
                     AudioManager.shared.playSound(named: "LazyAfternoons")
-                    
+
                     withAnimation(.easeInOut(duration: 0.7)) {
                         opacity = 1.0
+                    }
+
+                    // Wait for the home intro (pill slide-in + card fade-in) to
+                    // settle before prompting, so the popup doesn't cut it off.
+                    if !profile.hasBeenPrompted {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
+                            showNamePrompt = true
+                        }
                     }
                 }
                 
@@ -113,6 +124,13 @@ struct HomeView: View {
                     .ignoresSafeArea()
             }
         }
+        .overlay {
+            if showNamePrompt {
+                NamePromptView(store: profile, isPresented: $showNamePrompt)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: showNamePrompt)
         .onChange(of: hideView) { oldValue, newValue in
             
             if newValue == true {

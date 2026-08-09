@@ -1,13 +1,17 @@
 import SwiftUI
 
 struct WelcomeCardPillComponent: View {
+    @ObservedObject var store: UserProfileStore = .shared
+    @Binding var showNamePrompt: Bool
+
     @State private var isVisible = false
     @State private var glow = false
     @State private var glowCount = 0
-    
-    let message = "Bom dia, Angelo!"
+
     @State private var textSize: CGSize = .zero
-    
+
+    private var message: String { store.greeting }
+
     var body: some View {
         GeometryReader { proxy in
             Image("Pill")
@@ -31,12 +35,21 @@ struct WelcomeCardPillComponent: View {
                                 GeometryReader { g in
                                     Color.clear
                                         .onAppear { textSize = g.size }
+                                        .onChange(of: g.size) { _, newSize in
+                                            textSize = newSize
+                                        }
                                 }
                             )
                     }
                 )
                 .offset(x: isVisible ? -685 + textSize.width : -proxy.size.width - 673)
                 .animation(.easeOut(duration: 0.6), value: isVisible)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                    AudioManager.shared.playSFX(named: "Select")
+                    showNamePrompt = true
+                }
                 .onAppear {
                     
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
@@ -68,5 +81,5 @@ struct WelcomeCardPillComponent: View {
 }
 
 #Preview {
-    WelcomeCardPillComponent()
+    WelcomeCardPillComponent(showNamePrompt: .constant(false))
 }
