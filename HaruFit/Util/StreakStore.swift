@@ -13,7 +13,7 @@ import Combine
 /// One day in the streak card's Sun–Sat week row.
 struct StreakDay: Identifiable, Hashable {
     let id: Int          // 0...6 offset from Sunday
-    let label: String    // single letter: D S T Q Q S S
+    let label: String    // localized very-short weekday symbol (e.g. "S", "M")
     let isCompleted: Bool
     let isToday: Bool
     let isFuture: Bool
@@ -24,9 +24,6 @@ final class StreakStore: ObservableObject {
     static let shared = StreakStore()
 
     private static let storageKey = "streak.completedDays"
-
-    /// Portuguese weekday initials, Sunday-first (matches the card layout).
-    private static let weekdayLetters = ["D", "S", "T", "Q", "Q", "S", "S"]
 
     /// Local calendar with an explicit Sunday-first week.
     private let calendar: Calendar = {
@@ -108,7 +105,9 @@ final class StreakStore: ObservableObject {
             let dayStart = calendar.startOfDay(for: day)
             return StreakDay(
                 id: offset,
-                label: Self.weekdayLetters[offset],
+                // `veryShortWeekdaySymbols` is Sunday-first (index 0 = Sunday),
+                // matching our `firstWeekday = 1` layout, and localizes itself.
+                label: calendar.veryShortWeekdaySymbols[offset],
                 isCompleted: completedDays.contains(dayKey(for: dayStart)),
                 isToday: calendar.isDate(dayStart, inSameDayAs: today),
                 isFuture: dayStart > today

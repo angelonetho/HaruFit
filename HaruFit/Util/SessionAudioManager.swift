@@ -23,10 +23,20 @@ public struct SessionDetails {
 }
 
 public enum BreathPhase: String {
-    case inhale = "Inspire"
-    case hold   = "Prenda o ar"
-    case exhale = "Expire"
-    case rest   = "Descanse"
+    case inhale
+    case hold
+    case exhale
+    case rest
+
+    /// Localized label shown on screen during a session.
+    public var displayName: String {
+        switch self {
+        case .inhale: return String(localized: "phase.inhale", defaultValue: "Inhale")
+        case .hold:   return String(localized: "phase.hold", defaultValue: "Hold")
+        case .exhale: return String(localized: "phase.exhale", defaultValue: "Exhale")
+        case .rest:   return String(localized: "phase.rest", defaultValue: "Rest")
+        }
+    }
 }
 
 public final class SessionAudioManager {

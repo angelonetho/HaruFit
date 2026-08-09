@@ -35,7 +35,7 @@ struct NamePromptView: View {
                     .contentShape(Rectangle())
                     .onTapGesture { isFieldFocused = true }
 
-                Text("Toque na tela para pular...")
+                Text("Tap the screen to skip…")
                     .font(Font.system(size: 16, weight: .medium, design: .rounded))
                     .foregroundStyle(inkColor)
                     .onTapGesture(perform: skip)
@@ -56,7 +56,7 @@ struct NamePromptView: View {
                     .font(.system(size: 40, weight: .regular))
                     .foregroundStyle(hintColor)
 
-                Typewriter("Como você se chama?")
+                Typewriter(String(localized: "What's your name?"))
                     .font(Font.system(size: 22, weight: .medium, design: .rounded))
                     .foregroundStyle(inkColor)
             }

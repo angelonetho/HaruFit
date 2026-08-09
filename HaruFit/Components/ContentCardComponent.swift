@@ -10,8 +10,8 @@ import SwiftUI
 struct ContentCardComponent: View {
     
     var imageName: String = "Mockup1"
-    var title: String = "Equílibrio"
-    var description: String = "Relaxe seu corpo e esteja mais plenamente presente"
+    var title: String = String(localized: "Balance")
+    var description: String = String(localized: "Relax your body and be more fully present")
     
     var body: some View {
         ZStack {
@@ -49,7 +49,11 @@ struct ContentCardComponent: View {
                         )
                         .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
                 }
-                
+                // Absorb the horizontal slack so the image pins left and the
+                // arrow pins right; without this the whole row centers and
+                // shifts as each technique's text length changes.
+                .frame(maxWidth: .infinity, alignment: .leading)
+
                 VStack {
                     Spacer()
                     Image("PinkArrow")
