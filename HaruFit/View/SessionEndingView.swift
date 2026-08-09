@@ -14,7 +14,7 @@ struct SessionEndingView: View {
     var body: some View {
         ZStack {
             
-            Color.white.opacity(0.75)
+            Color.white.opacity(0.90)
                 .ignoresSafeArea()
             
             VStack(spacing: 16) {
