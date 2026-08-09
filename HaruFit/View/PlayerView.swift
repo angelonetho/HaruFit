@@ -19,7 +19,6 @@ struct PlayerView: View {
 
     @State private var cycles : Int
 
-    // Estado do Modo Livre: durações configuráveis de cada fase (segundos).
     @State private var customInhale: Double
     @State private var customHold: Double
     @State private var customExhale: Double
@@ -74,8 +73,6 @@ struct PlayerView: View {
         }
         return technique.details(cycles: cycles)
     }
-
-    // MARK: - Modo Livre
 
     private var customConfigView: some View {
         VStack(spacing: 10) {

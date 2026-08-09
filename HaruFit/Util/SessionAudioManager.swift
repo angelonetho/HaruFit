@@ -4,9 +4,7 @@ public struct SessionDetails {
     public var cycles: Int
     public var inhaleDuration: Double
     public var exhaleDuration: Double
-    /// Pausa após a inspiração (fase "Prenda o ar"). 0 = pula a fase.
     public var holdAfterInhaleDuration: Double
-    /// Pausa após a expiração (fase "Descanse"). 0 = pula a fase.
     public var holdAfterExhaleDuration: Double
 
     public init(

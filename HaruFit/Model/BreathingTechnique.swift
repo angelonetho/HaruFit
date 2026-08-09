@@ -2,10 +2,6 @@
 //  BreathingTechnique.swift
 //  HaruFit
 //
-//  Modelo que descreve uma rotina de respiração. Cada técnica carrega o
-//  padrão (inspirar / segurar / expirar / descansar) em segundos, além do
-//  texto exibido no card da HomeView.
-//
 
 import Foundation
 
@@ -21,7 +17,6 @@ struct BreathingTechnique: Identifiable, Equatable {
     let defaultCycles: Int
     var isCustom: Bool = false
 
-    /// Converte a técnica em `SessionDetails` para um dado número de ciclos.
     func details(cycles: Int) -> SessionDetails {
         SessionDetails(
             cycles: cycles,
@@ -32,8 +27,6 @@ struct BreathingTechnique: Identifiable, Equatable {
         )
     }
 
-    /// Descrição do ritmo para o card de informação, ex.: "Inspire 4s · Segure 7s · Expire 8s".
-    /// Fases com duração 0 são omitidas.
     var patternText: String {
         var parts: [String] = ["Inspire \(fmt(inhale))s"]
         if holdAfterInhale > 0 { parts.append("Segure \(fmt(holdAfterInhale))s") }
@@ -51,7 +44,6 @@ struct BreathingTechnique: Identifiable, Equatable {
 
 extension BreathingTechnique {
 
-    // Coerente / Ressonante (5-5): ~6 respirações/min, equilíbrio e HRV.
     static let equilibrio = BreathingTechnique(
         id: "equilibrio",
         title: "Equilíbrio",
@@ -61,7 +53,6 @@ extension BreathingTechnique {
         defaultCycles: 6
     )
 
-    // Energizante (6-0-4): inspiração maior que a expiração, ativa o corpo.
     static let vigor = BreathingTechnique(
         id: "vigor",
         title: "Vigor",
@@ -71,7 +62,6 @@ extension BreathingTechnique {
         defaultCycles: 8
     )
 
-    // Box breathing (4-4-4-4): foco e firmeza sob pressão.
     static let foco = BreathingTechnique(
         id: "foco",
         title: "Foco",
@@ -81,7 +71,6 @@ extension BreathingTechnique {
         defaultCycles: 5
     )
 
-    // 4-7-8 (Dr. Weil): forte ação parasimpática, calma e sono.
     static let relaxamento = BreathingTechnique(
         id: "relaxamento",
         title: "Relaxamento",
@@ -91,8 +80,6 @@ extension BreathingTechnique {
         defaultCycles: 4
     )
 
-    // Modo Livre (experimental): o usuário configura o próprio ritmo.
-    // Começa a partir do box breathing como ponto de partida neutro.
     static let custom = BreathingTechnique(
         id: "custom",
         title: "Livre",
