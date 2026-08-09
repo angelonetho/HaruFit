@@ -118,6 +118,7 @@ struct HomeView: View {
                                                      title: "Relaxamento", description: "Acalme sua mente e alivie o estresse")
                             }
                         }
+                        .disabled(hideView)
                     }
                     .opacity(opacity)
                 }
