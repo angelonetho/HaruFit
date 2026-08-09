@@ -15,18 +15,36 @@ func formatSecondsToMinutes(_ seconds: Int) -> String {
 
 struct PlayerView: View {
     
-    @State private var cycles : Int = 6
-    @State private var minutes : Int = 2
-    
-    var title: String = "Sessão"
-    
+    let technique: BreathingTechnique
+
+    @State private var cycles : Int
+
+    @State private var customInhale: Double
+    @State private var customHold: Double
+    @State private var customExhale: Double
+    @State private var customRest: Double
+
+    var title: String { technique.title }
+
+    init(technique: BreathingTechnique, presentPlayer: Binding<Bool>) {
+        self.technique = technique
+        self._presentPlayer = presentPlayer
+        self._cycles = State(initialValue: technique.defaultCycles)
+        self._customInhale = State(initialValue: technique.inhale)
+        self._customHold = State(initialValue: technique.holdAfterInhale)
+        self._customExhale = State(initialValue: technique.exhale)
+        self._customRest = State(initialValue: technique.holdAfterExhale)
+    }
+
     private let maxCircleSize: CGFloat = 192
     private let minCircleSize: CGFloat = 96
     @State private var circleSize: CGFloat = 192
     @State private var circleOpacity: Double = 1.0
     
     private var previewSeconds: Int {
-        cycles * Int((details.inhaleDuration + details.exhaleDuration + details.pauseDuration * 2))
+        let d = details
+        let perCycle: Double = d.inhaleDuration + d.exhaleDuration + d.holdAfterInhaleDuration + d.holdAfterExhaleDuration
+        return cycles * Int(perCycle)
     }
     
     @State private var showSessionEnding: Bool = false
@@ -43,8 +61,79 @@ struct PlayerView: View {
     
     @Binding var presentPlayer: Bool
     
-    private var details: SessionDetails { SessionDetails(cycles: cycles, inhaleDuration: 4, exhaleDuration: 6, pauseDuration: 2) }
-    
+    private var details: SessionDetails {
+        if technique.isCustom {
+            return SessionDetails(
+                cycles: cycles,
+                inhaleDuration: customInhale,
+                exhaleDuration: customExhale,
+                holdAfterInhaleDuration: customHold,
+                holdAfterExhaleDuration: customRest
+            )
+        }
+        return technique.details(cycles: cycles)
+    }
+
+    private var customConfigView: some View {
+        VStack(spacing: 10) {
+            phaseStepper(label: "Inspirar", value: $customInhale, range: 1...10)
+            phaseStepper(label: "Segurar", value: $customHold, range: 0...10)
+            phaseStepper(label: "Expirar", value: $customExhale, range: 1...10)
+            phaseStepper(label: "Descansar", value: $customRest, range: 0...10)
+        }
+        .padding(.horizontal, 24)
+    }
+
+    private func phaseStepper(label: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
+        HStack(spacing: 16) {
+            Text(label)
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                .frame(width: 96, alignment: .leading)
+
+            Spacer()
+
+            Button(action: {
+                if value.wrappedValue > range.lowerBound {
+                    value.wrappedValue -= 1
+                    UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                    AudioManager.shared.playSFX(named: "SmallButtonFX")
+                }
+            }) {
+                Image("SmallButton")
+                    .frame(width: 40, height: 40)
+                    .padding(.bottom, -8)
+                    .overlay(
+                        Image(systemName: "minus")
+                            .font(.system(size: 18, weight: .black, design: .rounded))
+                            .foregroundColor(value.wrappedValue <= range.lowerBound ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                    )
+            }
+
+            Text("\(Int(value.wrappedValue))s")
+                .font(.system(size: 18, weight: .bold, design: .rounded))
+                .foregroundStyle(Color(red: 1, green: 0.53, blue: 0.97))
+                .frame(width: 34)
+
+            Button(action: {
+                if value.wrappedValue < range.upperBound {
+                    value.wrappedValue += 1
+                    UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                    AudioManager.shared.playSFX(named: "SmallButtonFX")
+                }
+            }) {
+                Image("SmallButton")
+                    .frame(width: 40, height: 40)
+                    .padding(.bottom, -8)
+                    .overlay(
+                        Image(systemName: "plus")
+                            .font(.system(size: 18, weight: .black, design: .rounded))
+                            .foregroundColor(value.wrappedValue >= range.upperBound ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                    )
+            }
+        }
+    }
+
     var body: some View {
         ZStack {
             StripedBackground()
@@ -172,23 +261,30 @@ struct PlayerView: View {
                 
                 VStack(spacing: 16) {
                     
-                    Image("InfoCardComponent")
-                        .overlay(
-                            HStack(alignment: .center ,spacing: 8) {
-                                Image(systemName: "info.circle")
-                                    .font(.system(size: 30, weight: .medium, design: .rounded))
-                                    .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25))
-                                Typewriter("Escolha quantos ciclos deseja realizar")
-                                    .font(
-                                        Font.system(size: 14, weight: .medium, design: .rounded)
-                                    )
-                                    .multilineTextAlignment(.leading)
-                                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
-                            }.padding(8)
-                        )
-                        .transition(.opacity)
-                        .opacity(isRunning ? 0 : 1)
-                    
+                    if technique.isCustom {
+                        if !isRunning {
+                            customConfigView
+                                .transition(.opacity)
+                        }
+                    } else {
+                        Image("InfoCardComponent")
+                            .overlay(
+                                HStack(alignment: .center ,spacing: 8) {
+                                    Image(systemName: "info.circle")
+                                        .font(.system(size: 30, weight: .medium, design: .rounded))
+                                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25))
+                                    Typewriter(technique.patternText)
+                                        .font(
+                                            Font.system(size: 14, weight: .medium, design: .rounded)
+                                        )
+                                        .multilineTextAlignment(.leading)
+                                        .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                                }.padding(8)
+                            )
+                            .transition(.opacity)
+                            .opacity(isRunning ? 0 : 1)
+                    }
+
                     
                     if (!isRunning) {
                         Button(action: {
@@ -209,7 +305,7 @@ struct PlayerView: View {
                             AudioManager.shared.prepareTick(named: "tick")
                             
                             runner = SessionAudioManager(
-                                details: SessionDetails(cycles: self.cycles, inhaleDuration: 4, exhaleDuration: 6, pauseDuration: 2),
+                                details: details,
                                 onTick: { total, phase, left, cycle, totalTime in
                                     
                                     timerString = "\(formatSecondsToMinutes(totalTime - total))"
@@ -248,10 +344,10 @@ struct PlayerView: View {
                                 },
                                 onPhaseCue: { phase in
                                     switch phase {
-                                    case .inhale: AudioManager.shared.playSpecialSFX(named: "inhale", duration: 4)
-                                    case .hold: AudioManager.shared.playSpecialSFX(named: "pause", duration: 2)
-                                    case .exhale: AudioManager.shared.playSpecialSFX(named: "exhale", duration: 6)
-                                    case .rest:   AudioManager.shared.playSpecialSFX(named: "pause", duration: 2)
+                                    case .inhale: AudioManager.shared.playSpecialSFX(named: "inhale", duration: details.inhaleDuration)
+                                    case .hold:   AudioManager.shared.playSpecialSFX(named: "pause", duration: details.holdAfterInhaleDuration)
+                                    case .exhale: AudioManager.shared.playSpecialSFX(named: "exhale", duration: details.exhaleDuration)
+                                    case .rest:   AudioManager.shared.playSpecialSFX(named: "pause", duration: details.holdAfterExhaleDuration)
                                     }
                                 },
                                 onTickPulse: {
@@ -332,6 +428,6 @@ struct PlayerView: View {
 }
 
 #Preview {
-    PlayerView(presentPlayer: Binding.constant(true))
+    PlayerView(technique: .relaxamento, presentPlayer: Binding.constant(true))
 }
 

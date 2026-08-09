@@ -14,8 +14,22 @@ struct HomeView: View {
     @State private var circleSize: CGFloat = 1000
     
     @Binding var presentPlayer: Bool
-    @Binding var playerTitle: String
-    
+    @Binding var selectedTechnique: BreathingTechnique
+
+    private func selectTechnique(_ technique: BreathingTechnique) {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+
+        selectedTechnique = technique
+
+        AudioManager.shared.playSFX(named: "Select")
+
+        hideView = true
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            presentPlayer = true
+        }
+    }
+
     
     var body: some View {
         ZStack {
@@ -49,73 +63,17 @@ struct HomeView: View {
                             .padding(.horizontal, 5)
                         
                         LazyVStack(spacing: 16) {
-                            
-                            Button() {
-                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                
-                                playerTitle = "Equilíbrio"
-                                
-                                AudioManager.shared.playSFX(named: "Select")
-                                
-                                hideView = true
-                                
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                                    
-                                    presentPlayer = true
+
+                            ForEach(BreathingTechnique.presets) { technique in
+                                Button() {
+                                    selectTechnique(technique)
+                                } label: {
+                                    ContentCardComponent(
+                                        imageName: technique.imageName,
+                                        title: technique.title,
+                                        description: technique.description
+                                    )
                                 }
-                            } label: {
-                                ContentCardComponent()
-                            }
-                            
-                            Button() {
-                                
-                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                
-                                playerTitle = "Vigor"
-                                
-                                AudioManager.shared.playSFX(named: "Select")
-                                
-                                hideView = true
-                                
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                                    
-                                    presentPlayer = true
-                                }
-                            } label: {
-                                ContentCardComponent(imageName: "Mockup2", title: "Vigor", description: "Fortaleça seu corpo e restaure sua energia vital")
-                            }
-                            
-                            Button() {
-                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                playerTitle = "Foco"
-                                
-                                AudioManager.shared.playSFX(named: "Select")
-                                
-                                hideView = true
-                                
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                                    
-                                    presentPlayer = true
-                                }
-                            } label: {
-                                ContentCardComponent(imageName: "Mockup3", title: "Foco", description: "Concentre-se mais e melhore o seu desempenho")
-                            }
-                            
-                            Button() {
-                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                playerTitle = "Relaxamento"
-                                
-                                AudioManager.shared.playSFX(named: "Select")
-                                
-                                hideView = true
-                                
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                                    
-                                    presentPlayer = true
-                                }
-                            } label: {
-                                ContentCardComponent(imageName: "Mockup4",
-                                                     title: "Relaxamento", description: "Acalme sua mente e alivie o estresse")
                             }
                         }
                         .disabled(hideView)
@@ -176,5 +134,5 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView(presentPlayer: .constant(false), playerTitle: .constant("session"))
+    HomeView(presentPlayer: .constant(false), selectedTechnique: .constant(.equilibrio))
 }
