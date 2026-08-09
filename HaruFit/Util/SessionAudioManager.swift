@@ -4,8 +4,24 @@ public struct SessionDetails {
     public var cycles: Int
     public var inhaleDuration: Double
     public var exhaleDuration: Double
-    public var pauseDuration: Double
+    /// Pausa após a inspiração (fase "Prenda o ar"). 0 = pula a fase.
+    public var holdAfterInhaleDuration: Double
+    /// Pausa após a expiração (fase "Descanse"). 0 = pula a fase.
+    public var holdAfterExhaleDuration: Double
 
+    public init(
+        cycles: Int,
+        inhaleDuration: Double,
+        exhaleDuration: Double,
+        holdAfterInhaleDuration: Double,
+        holdAfterExhaleDuration: Double
+    ) {
+        self.cycles = cycles
+        self.inhaleDuration = inhaleDuration
+        self.exhaleDuration = exhaleDuration
+        self.holdAfterInhaleDuration = holdAfterInhaleDuration
+        self.holdAfterExhaleDuration = holdAfterExhaleDuration
+    }
 }
 
 public enum BreathPhase: String {
@@ -28,7 +44,7 @@ public final class SessionAudioManager {
     private(set) var currentPhase: BreathPhase = .inhale
     private var secondsLeft: Int = 0
     private var totalElapsed: Int = 0
-    private var totalTime: Int { (Int(details.inhaleDuration) + Int(details.exhaleDuration) + Int(details.pauseDuration * 2)) * details.cycles }
+    private var totalTime: Int { (seconds(details.inhaleDuration) + seconds(details.exhaleDuration) + seconds(details.holdAfterInhaleDuration) + seconds(details.holdAfterExhaleDuration)) * details.cycles }
 
     private var state: State = .idle
     private var isTimerSuspended = false
@@ -112,8 +128,8 @@ public final class SessionAudioManager {
     private func advance() {
         switch currentPhase {
         case .inhale:
-            if seconds(details.pauseDuration) > 0 {
-                transition(to: .hold, seconds: seconds(details.pauseDuration))
+            if seconds(details.holdAfterInhaleDuration) > 0 {
+                transition(to: .hold, seconds: seconds(details.holdAfterInhaleDuration))
             } else {
                 transition(to: .exhale, seconds: seconds(details.exhaleDuration))
             }
@@ -122,8 +138,8 @@ public final class SessionAudioManager {
             transition(to: .exhale, seconds: seconds(details.exhaleDuration))
 
         case .exhale:
-            if seconds(details.pauseDuration) > 0 {
-                transition(to: .rest, seconds: seconds(details.pauseDuration))
+            if seconds(details.holdAfterExhaleDuration) > 0 {
+                transition(to: .rest, seconds: seconds(details.holdAfterExhaleDuration))
             } else {
                 nextCycleOrFinish()
             }

@@ -14,17 +14,17 @@ struct ContentView: View {
     @State private var circleSize: CGFloat = 1000
     @State private var presentPlayer: Bool = false
     
-    @State private var playerTitle: String = "Undefined"
-    
+    @State private var selectedTechnique: BreathingTechnique = .equilibrio
+
     var body: some View {
-        
+
         if presentPlayer {
-            
+
             ZStack {
                 Color.white
                     .ignoresSafeArea()
-                
-                PlayerView(title: playerTitle, presentPlayer: $presentPlayer)
+
+                PlayerView(technique: selectedTechnique, presentPlayer: $presentPlayer)
                     .opacity(opacity)
                     .onAppear() {
                         opacity = 0.0
@@ -36,7 +36,7 @@ struct ContentView: View {
             }
             
         } else {
-            HomeView(presentPlayer: $presentPlayer, playerTitle: $playerTitle)
+            HomeView(presentPlayer: $presentPlayer, selectedTechnique: $selectedTechnique)
             
         }
         
