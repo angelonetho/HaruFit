@@ -49,7 +49,11 @@ struct ContentCardComponent: View {
                         )
                         .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
                 }
-                
+                // Absorb the horizontal slack so the image pins left and the
+                // arrow pins right; without this the whole row centers and
+                // shifts as each technique's text length changes.
+                .frame(maxWidth: .infinity, alignment: .leading)
+
                 VStack {
                     Spacer()
                     Image("PinkArrow")
