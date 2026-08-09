@@ -12,7 +12,17 @@ struct StreakCardComponent: View {
     @ObservedObject private var store = StreakStore.shared
 
     private var streak: Int { store.currentStreak }
-    private var daySuffix: String { streak == 1 ? "dia" : "dias" }
+
+    /// Text before the gradient-styled number. Empty in English ("5 day
+    /// streak"), populated in languages that lead with words ("Sequência de 5…").
+    private var streakPrefix: String { String(localized: "streak.prefix", defaultValue: "") }
+
+    /// Text after the number, plural-aware and locale-specific.
+    private var daySuffix: String {
+        streak == 1
+            ? String(localized: "streak.suffix.singular", defaultValue: " day streak")
+            : String(localized: "streak.suffix.plural", defaultValue: " days streak")
+    }
 
     var body: some View {
         ZStack(alignment: .center) {
@@ -22,7 +32,7 @@ struct StreakCardComponent: View {
             VStack {
                 HStack {
                     HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text("Sequência de ")
+                        Text(streakPrefix)
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
                         Text("\(streak)")
@@ -37,7 +47,7 @@ struct StreakCardComponent: View {
                                     endPoint: .trailing
                                 )
                             )
-                        Text(" \(daySuffix)")
+                        Text(daySuffix)
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
                             .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
                     }

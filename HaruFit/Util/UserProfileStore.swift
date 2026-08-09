@@ -71,9 +71,9 @@ final class UserProfileStore: ObservableObject {
     private var greetingPrefix: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<12: return "Bom dia"
-        case 12..<18: return "Boa tarde"
-        default: return "Boa noite"
+        case 5..<12: return String(localized: "Good morning")
+        case 12..<18: return String(localized: "Good afternoon")
+        default: return String(localized: "Good evening")
         }
     }
 }

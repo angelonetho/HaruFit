@@ -76,15 +76,15 @@ struct PlayerView: View {
 
     private var customConfigView: some View {
         VStack(spacing: 10) {
-            phaseStepper(label: "Inspirar", value: $customInhale, range: 1...10)
-            phaseStepper(label: "Segurar", value: $customHold, range: 0...10)
-            phaseStepper(label: "Expirar", value: $customExhale, range: 1...10)
-            phaseStepper(label: "Descansar", value: $customRest, range: 0...10)
+            phaseStepper(label: "Inhale", value: $customInhale, range: 1...10)
+            phaseStepper(label: "Hold", value: $customHold, range: 0...10)
+            phaseStepper(label: "Exhale", value: $customExhale, range: 1...10)
+            phaseStepper(label: "Rest", value: $customRest, range: 0...10)
         }
         .padding(.horizontal, 24)
     }
 
-    private func phaseStepper(label: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
+    private func phaseStepper(label: LocalizedStringKey, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
         HStack(spacing: 16) {
             Text(label)
                 .font(.system(size: 16, weight: .semibold, design: .rounded))
@@ -224,7 +224,7 @@ struct PlayerView: View {
                                     VStack {
                                         Text("\(cycles)")
                                             .font(Font.system(size: 40, weight: .black, design: .rounded))
-                                        Text("ciclos")
+                                        Text("cycles")
                                             .font(Font.system(size: 18, weight: .semibold, design: .rounded))
                                     }
                                     .foregroundStyle(.white)
@@ -314,7 +314,7 @@ struct PlayerView: View {
                                 onPhaseChange: { phase, cycle in
                                     // Labels/animacoes por fase
                                     
-                                    currentPhaseString = phase.rawValue
+                                    currentPhaseString = phase.displayName
                                     
                                     let duration: Double
                                     switch phase {

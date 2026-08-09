@@ -10,8 +10,8 @@ import SwiftUI
 struct ContentCardComponent: View {
     
     var imageName: String = "Mockup1"
-    var title: String = "Equílibrio"
-    var description: String = "Relaxe seu corpo e esteja mais plenamente presente"
+    var title: String = String(localized: "Balance")
+    var description: String = String(localized: "Relax your body and be more fully present")
     
     var body: some View {
         ZStack {

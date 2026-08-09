@@ -1,0 +1,405 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Balance" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equilíbrio"
+          }
+        }
+      }
+    },
+    "Breathing techniques" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Técnicas de respiração"
+          }
+        }
+      }
+    },
+    "Calm your mind and relieve stress" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acalme sua mente e alivie o estresse"
+          }
+        }
+      }
+    },
+    "Concentrate more and improve your performance" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concentre-se mais e melhore o seu desempenho"
+          }
+        }
+      }
+    },
+    "Create your own rhythm and explore how you feel" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crie seu próprio ritmo e explore como se sente"
+          }
+        }
+      }
+    },
+    "cycles" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ciclos"
+          }
+        }
+      }
+    },
+    "Exhale" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expirar"
+          }
+        }
+      }
+    },
+    "Exhale %@s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expire %@s"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foco"
+          }
+        }
+      }
+    },
+    "Free" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livre"
+          }
+        }
+      }
+    },
+    "Good afternoon" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boa tarde"
+          }
+        }
+      }
+    },
+    "Good evening" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boa noite"
+          }
+        }
+      }
+    },
+    "Good morning" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bom dia"
+          }
+        }
+      }
+    },
+    "Hold" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segurar"
+          }
+        }
+      }
+    },
+    "Hold %@s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segure %@s"
+          }
+        }
+      }
+    },
+    "Inhale" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspirar"
+          }
+        }
+      }
+    },
+    "Inhale %@s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspire %@s"
+          }
+        }
+      }
+    },
+    "phase.exhale" : {
+      "comment" : "On-screen phase label during a breathing session",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exhale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expire"
+          }
+        }
+      }
+    },
+    "phase.hold" : {
+      "comment" : "On-screen phase label during a breathing session",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prenda o ar"
+          }
+        }
+      }
+    },
+    "phase.inhale" : {
+      "comment" : "On-screen phase label during a breathing session",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inspire"
+          }
+        }
+      }
+    },
+    "phase.rest" : {
+      "comment" : "On-screen phase label during a breathing session",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descanse"
+          }
+        }
+      }
+    },
+    "Relax your body and be more fully present" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relaxe seu corpo e esteja mais plenamente presente"
+          }
+        }
+      }
+    },
+    "Relaxation" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relaxamento"
+          }
+        }
+      }
+    },
+    "Rest" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descansar"
+          }
+        }
+      }
+    },
+    "Rest %@s" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descanse %@s"
+          }
+        }
+      }
+    },
+    "Session complete" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sessão concluída"
+          }
+        }
+      }
+    },
+    "streak.prefix" : {
+      "comment" : "Text before the streak number. Empty in English (\"5 day streak\"); leads the phrase in languages like Portuguese (\"Sequência de 5 dias\").",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sequência de "
+          }
+        }
+      }
+    },
+    "streak.suffix.plural" : {
+      "comment" : "Text after the streak number when the count is not 1",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " days streak"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " dias"
+          }
+        }
+      }
+    },
+    "streak.suffix.singular" : {
+      "comment" : "Text after the streak number when the count is exactly 1",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " day streak"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " dia"
+          }
+        }
+      }
+    },
+    "Strengthen your body and restore your vital energy" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortaleça seu corpo e restaure sua energia vital"
+          }
+        }
+      }
+    },
+    "Tap the screen to skip…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque na tela para pular..."
+          }
+        }
+      }
+    },
+    "Tap to continue…" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toque para continuar..."
+          }
+        }
+      }
+    },
+    "Vigor" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vigor"
+          }
+        }
+      }
+    },
+    "What's your name?" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Como você se chama?"
+          }
+        }
+      }
+    },
+    "Your streak" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sua sequência"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

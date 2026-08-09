@@ -28,10 +28,10 @@ struct BreathingTechnique: Identifiable, Equatable {
     }
 
     var patternText: String {
-        var parts: [String] = ["Inspire \(fmt(inhale))s"]
-        if holdAfterInhale > 0 { parts.append("Segure \(fmt(holdAfterInhale))s") }
-        parts.append("Expire \(fmt(exhale))s")
-        if holdAfterExhale > 0 { parts.append("Descanse \(fmt(holdAfterExhale))s") }
+        var parts: [String] = [String(localized: "Inhale \(fmt(inhale))s")]
+        if holdAfterInhale > 0 { parts.append(String(localized: "Hold \(fmt(holdAfterInhale))s")) }
+        parts.append(String(localized: "Exhale \(fmt(exhale))s"))
+        if holdAfterExhale > 0 { parts.append(String(localized: "Rest \(fmt(holdAfterExhale))s")) }
         return parts.joined(separator: " · ")
     }
 
@@ -46,8 +46,8 @@ extension BreathingTechnique {
 
     static let equilibrio = BreathingTechnique(
         id: "equilibrio",
-        title: "Equilíbrio",
-        description: "Relaxe seu corpo e esteja mais plenamente presente",
+        title: String(localized: "Balance"),
+        description: String(localized: "Relax your body and be more fully present"),
         imageName: "Mockup1",
         inhale: 5, holdAfterInhale: 0, exhale: 5, holdAfterExhale: 0,
         defaultCycles: 6
@@ -55,8 +55,8 @@ extension BreathingTechnique {
 
     static let vigor = BreathingTechnique(
         id: "vigor",
-        title: "Vigor",
-        description: "Fortaleça seu corpo e restaure sua energia vital",
+        title: String(localized: "Vigor"),
+        description: String(localized: "Strengthen your body and restore your vital energy"),
         imageName: "Mockup2",
         inhale: 6, holdAfterInhale: 0, exhale: 4, holdAfterExhale: 0,
         defaultCycles: 8
@@ -64,8 +64,8 @@ extension BreathingTechnique {
 
     static let foco = BreathingTechnique(
         id: "foco",
-        title: "Foco",
-        description: "Concentre-se mais e melhore o seu desempenho",
+        title: String(localized: "Focus"),
+        description: String(localized: "Concentrate more and improve your performance"),
         imageName: "Mockup3",
         inhale: 4, holdAfterInhale: 4, exhale: 4, holdAfterExhale: 4,
         defaultCycles: 5
@@ -73,8 +73,8 @@ extension BreathingTechnique {
 
     static let relaxamento = BreathingTechnique(
         id: "relaxamento",
-        title: "Relaxamento",
-        description: "Acalme sua mente e alivie o estresse",
+        title: String(localized: "Relaxation"),
+        description: String(localized: "Calm your mind and relieve stress"),
         imageName: "Mockup4",
         inhale: 4, holdAfterInhale: 7, exhale: 8, holdAfterExhale: 0,
         defaultCycles: 4
@@ -82,8 +82,8 @@ extension BreathingTechnique {
 
     static let custom = BreathingTechnique(
         id: "custom",
-        title: "Livre",
-        description: "Crie seu próprio ritmo e explore como se sente",
+        title: String(localized: "Free"),
+        description: String(localized: "Create your own rhythm and explore how you feel"),
         imageName: "Mockup1",
         inhale: 4, holdAfterInhale: 4, exhale: 4, holdAfterExhale: 4,
         defaultCycles: 6,

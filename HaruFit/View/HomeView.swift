@@ -45,7 +45,7 @@ struct HomeView: View {
                         .frame(height: 48)
                     
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Sua sequência")
+                        Text("Your streak")
                             .font(
                                 Font.system(size: 24, weight: .semibold, design: .rounded)
                             )
@@ -58,7 +58,7 @@ struct HomeView: View {
                     .opacity(opacity)
                     
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Técnicas de respiração")
+                        Text("Breathing techniques")
                             .font(
                                 Font.system(size: 24, weight: .semibold, design: .rounded)
                             )

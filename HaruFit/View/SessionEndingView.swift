@@ -23,7 +23,7 @@ struct SessionEndingView: View {
                     .frame(width: 361)
                     .padding(.bottom, -8)
                     .overlay(
-                        Typewriter("Sessão concluída")
+                        Typewriter(String(localized: "Session complete"))
                             .font(
                                 Font.system(size: 24, weight: .medium, design: .rounded)
                             )
@@ -31,7 +31,7 @@ struct SessionEndingView: View {
                             .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
                     )
                 
-                Text("Toque para continuar...")
+                Text("Tap to continue…")
                     .font(
                         Font.system(size: 16, weight: .medium, design: .rounded)
                     )
