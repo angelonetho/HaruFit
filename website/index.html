@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HaruMeditation | Privacy Policy and Terms of Use</title>
+<meta name="description" content="Privacy Policy and Terms of Use for HaruMeditation, a breathing and meditation app by Haru Studios. The app collects no data.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:"Chillax";src:url("fonts/Chillax-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Chillax";src:url("fonts/Chillax-Medium.otf") format("opentype");font-weight:500;font-display:swap}
+@font-face{font-family:"Chillax";src:url("fonts/Chillax-Semibold.otf") format("opentype");font-weight:600;font-display:swap}
+@font-face{font-family:"Chillax";src:url("fonts/Chillax-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+
+:root{
+  --ink:#4F4F4F;
+  --ink-soft:#8A8A8A;
+  --accent:#FF87F7;
+  --stripe:#FAFAFA;
+  --line:#E8E8E8;
+  --lip:#EAEAEA;
+  --top-edge:#DDDDDD;
+  --track:#F2F2F2;
+  --rounded:ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:"Chillax",var(--rounded);
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--rounded);
+  font-size:16px;
+  line-height:1.7;
+  background-color:#fff;
+  background-image:repeating-linear-gradient(180deg,var(--stripe) 0 3px,#fff 3px 6px);
+  overflow-x:hidden;
+}
+
+.wrap{max-width:700px;margin:0 auto;padding:16px 16px 64px}
+
+/* ---------- header ---------- */
+header{padding:44px 0 20px;border-bottom:1px solid var(--line);margin-bottom:28px}
+h1{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(22px,4.4vw,25px);
+  line-height:1.25;
+  margin:0 0 10px;
+  color:var(--ink);
+  letter-spacing:-.005em;
+}
+.rule{display:block;width:34px;height:3px;border-radius:2px;background:var(--accent);margin:0 0 14px}
+.tagline{margin:0;font-size:15px;font-weight:500;color:var(--ink-soft)}
+.meta{margin:4px 0 0;font-size:13px;font-weight:400;color:var(--ink-soft)}
+
+/* ---------- language switch ---------- */
+.langbar{display:flex;margin:0 0 28px}
+.pill{
+  display:inline-flex;gap:2px;padding:3px;
+  background:var(--track);border-radius:10px;
+}
+.pill button{
+  appearance:none;border:0;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--rounded);font-size:14px;font-weight:500;
+  color:var(--ink-soft);
+  background:transparent;border-radius:8px;
+  padding:6px 14px;line-height:1.3;
+  transition:color .15s ease,background .15s ease;
+}
+.pill button:hover{color:var(--ink)}
+.flag{
+  display:block;width:20px;height:14px;flex:none;border-radius:2px;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25);
+  opacity:.55;transition:opacity .15s ease;
+}
+.pill button:hover .flag{opacity:.8}
+.pill button[aria-pressed="true"] .flag{opacity:1}
+.pill button[aria-pressed="true"]{
+  background:#fff;
+  color:var(--ink);
+  font-weight:600;
+  box-shadow:0 1px 2px rgba(0,0,0,.10);
+}
+
+/* ---------- cards ---------- */
+.card{
+  background:#fff;
+  border-radius:14px;
+  border:1px solid var(--line);
+  border-top-color:var(--top-edge);
+  border-bottom-width:3px;
+  border-bottom-color:var(--lip);
+  padding:24px;
+  margin:0 0 20px;
+}
+.card.highlight{background:#FBFBFB}
+
+.eyebrow{
+  font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 10px;
+}
+
+/* ---------- toc ---------- */
+.toc{padding:20px 24px}
+.toc h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding-left:22px;font-size:15px}
+.toc li{margin:2px 0}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:0}
+.toc a:hover{text-decoration:underline}
+
+/* ---------- typography ---------- */
+h2{font-family:var(--display);font-weight:600;font-size:clamp(19px,3.6vw,21px);line-height:1.3;margin:0 0 12px;color:var(--ink)}
+h3{font-size:16px;font-weight:600;margin:24px 0 4px}
+p{margin:0 0 14px}
+p:last-child,ul:last-child{margin-bottom:0}
+ul{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+li::marker{color:var(--ink-soft)}
+strong{font-weight:600}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(79,79,79,.35)}
+a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+.doc-divider{
+  display:flex;align-items:center;gap:14px;
+  margin:40px 0 20px;
+}
+.doc-divider::before,.doc-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.doc-divider span{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+footer{font-size:13px;color:var(--ink-soft);padding-top:24px;border-top:1px solid var(--line);margin-top:12px}
+footer p{margin:2px 0}
+
+[hidden]{display:none !important}
+
+@media (max-width:520px){
+  .card{padding:20px}
+  header{padding:28px 0 18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>HaruMeditation</h1>
+  <span class="rule"></span>
+  <p class="tagline" data-lang="en">Privacy Policy and Terms of Use</p>
+  <p class="tagline" data-lang="pt" hidden>Política de Privacidade e Termos de Uso</p>
+  <p class="meta" data-lang="en">Effective date: August 11, 2026 · Last updated: August 11, 2026</p>
+  <p class="meta" data-lang="pt" hidden>Vigente desde: 11 de agosto de 2026 · Última atualização: 11 de agosto de 2026</p>
+</header>
+
+<div class="langbar">
+  <div class="pill" role="group" aria-label="Language / Idioma">
+    <button type="button" data-set-lang="en" aria-pressed="true">
+      <svg class="flag" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <rect width="20" height="14" fill="#fff"/>
+        <g fill="#B22234">
+          <rect y="0" width="20" height="1.077"/>
+          <rect y="2.154" width="20" height="1.077"/>
+          <rect y="4.308" width="20" height="1.077"/>
+          <rect y="6.462" width="20" height="1.077"/>
+          <rect y="8.615" width="20" height="1.077"/>
+          <rect y="10.769" width="20" height="1.077"/>
+          <rect y="12.923" width="20" height="1.077"/>
+        </g>
+        <rect width="8.4" height="7.54" fill="#3C3B6E"/>
+        <g fill="#fff">
+          <circle cx="1.4" cy="1.2" r=".36"/><circle cx="3.5" cy="1.2" r=".36"/><circle cx="5.6" cy="1.2" r=".36"/><circle cx="7.7" cy="1.2" r=".36"/>
+          <circle cx="2.45" cy="2.5" r=".36"/><circle cx="4.55" cy="2.5" r=".36"/><circle cx="6.65" cy="2.5" r=".36"/>
+          <circle cx="1.4" cy="3.8" r=".36"/><circle cx="3.5" cy="3.8" r=".36"/><circle cx="5.6" cy="3.8" r=".36"/><circle cx="7.7" cy="3.8" r=".36"/>
+          <circle cx="2.45" cy="5.1" r=".36"/><circle cx="4.55" cy="5.1" r=".36"/><circle cx="6.65" cy="5.1" r=".36"/>
+          <circle cx="1.4" cy="6.4" r=".36"/><circle cx="3.5" cy="6.4" r=".36"/><circle cx="5.6" cy="6.4" r=".36"/><circle cx="7.7" cy="6.4" r=".36"/>
+        </g>
+      </svg>
+      <span>English</span>
+    </button>
+    <button type="button" data-set-lang="pt" aria-pressed="false">
+      <svg class="flag" viewBox="0 0 20 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs><clipPath id="br-globe"><circle cx="10" cy="7" r="3.4"/></clipPath></defs>
+        <rect width="20" height="14" fill="#009B3A"/>
+        <path d="M10 1.4 18.4 7 10 12.6 1.6 7Z" fill="#FEDF00"/>
+        <circle cx="10" cy="7" r="3.4" fill="#002776"/>
+        <path d="M5.6 9.1a7 7 0 0 1 9.6-2.6" fill="none" stroke="#fff" stroke-width="1" clip-path="url(#br-globe)"/>
+      </svg>
+      <span>Português</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============================= ENGLISH ============================= -->
+<main data-lang="en">
+
+  <div class="card highlight">
+    <p class="eyebrow">In short</p>
+    <p><strong>HaruMeditation collects nothing.</strong> The app has no accounts, makes no network requests, contains no analytics, advertising or third-party software, and never transmits any information about you anywhere. It remembers only your nickname and which days you completed a session, and both stay on your device.</p>
+  </div>
+
+  <nav class="card toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#en-who">Who we are</a></li>
+      <li><a href="#en-scope">Scope of this policy</a></li>
+      <li><a href="#en-device">Information stored on your device</a></li>
+      <li><a href="#en-nocollect">What we do not collect</a></li>
+      <li><a href="#en-permissions">Device permissions</a></li>
+      <li><a href="#en-third">Third parties and Apple</a></li>
+      <li><a href="#en-children">Children</a></li>
+      <li><a href="#en-rights">Your privacy rights (LGPD, GDPR, CCPA)</a></li>
+      <li><a href="#en-legal-basis">Legal basis and international transfers</a></li>
+      <li><a href="#en-retention">Retention and deletion</a></li>
+      <li><a href="#en-security">Security</a></li>
+      <li><a href="#en-changes">Changes to this policy</a></li>
+      <li><a href="#en-terms">Terms of Use</a></li>
+      <li><a href="#en-contact">Support and contact</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc-divider"><span>Privacy Policy</span></div>
+
+  <section class="card" id="en-who">
+    <h2>1. Who we are</h2>
+    <p>HaruMeditation (internally named HaruFit) is an iOS breathing and meditation app developed and published by <strong>Angelo Andrioli Netho</strong>, an individual developer operating under the trade name <strong>Haru Studios</strong>, located in Brazil.</p>
+    <p>For the purposes of the Brazilian General Data Protection Law (LGPD, Law No. 13.709/2018) and the EU General Data Protection Regulation (GDPR), Angelo Andrioli Netho would be the data controller, although, as explained below, no personal data is actually processed by us.</p>
+    <p>Contact: <a href="mailto:angelo.netho@icloud.com">angelo.netho@icloud.com</a></p>
+  </section>
+
+  <section class="card" id="en-scope">
+    <h2>2. Scope of this policy</h2>
+    <p>This policy applies to the HaruMeditation mobile application for iOS and to this website. It explains what information the app handles, where that information lives, and what rights you have.</p>
+    <p>It does not apply to Apple's App Store or to any other service or website you may reach from outside the app.</p>
+  </section>
+
+  <section class="card" id="en-device">
+    <h2>3. Information stored on your device</h2>
+    <p>HaruMeditation stores a small amount of information locally on your iPhone or iPad, using the standard iOS preferences storage. This information is never sent to us or to anyone else. In full, it is:</p>
+    <ul>
+      <li><strong>A nickname.</strong> An optional first name or nickname of up to 9 characters that you may type when the app first greets you. It is used only to display a greeting inside the app.</li>
+      <li><strong>A first-run flag.</strong> A simple yes or no value recording whether the app has already asked you for a nickname, so that it does not ask twice.</li>
+      <li><strong>Completed session dates.</strong> A list of calendar dates, for example <em>2026-08-11</em>, on which you finished a breathing session. It is used to draw your streak.</li>
+    </ul>
+    <p>That is the complete list. This data stays inside the app's private storage area on your device, is not backed up to any server of ours, and is permanently removed when you delete the app.</p>
+  </section>
+
+  <section class="card" id="en-nocollect">
+    <h2>4. What we do not collect</h2>
+    <p>We want to be explicit, because statements about caring for your privacy are usually followed by long lists of exceptions. There are none here. HaruMeditation does <strong>not</strong>:</p>
+    <ul>
+      <li>require or offer an account, login, email address or password</li>
+      <li>collect your name, email, phone number, address or date of birth</li>
+      <li>contain any analytics, telemetry, crash reporting or attribution software</li>
+      <li>contain advertising, ad networks or in-app purchases</li>
+      <li>use advertising identifiers (IDFA), device fingerprinting or any form of tracking across apps or websites</li>
+      <li>access your location, camera, microphone, contacts, photos, calendar, files or health data</li>
+      <li>read from or write to Apple Health and HealthKit</li>
+      <li>use iCloud, CloudKit or any remote database</li>
+      <li>send push notifications</li>
+      <li>make any network request whatsoever, as the app works entirely offline</li>
+      <li>include any third-party SDK, framework or library, since the app is built exclusively with Apple's own frameworks</li>
+    </ul>
+    <p>Because no personal data leaves your device, there is nothing for us to sell, share, profile or lose.</p>
+  </section>
+
+  <section class="card" id="en-permissions">
+    <h2>5. Device permissions</h2>
+    <p>HaruMeditation asks for no system permissions at all. The only device features it uses are audio playback of sounds bundled inside the app, meaning ambient music and breathing cues, and haptic feedback. Neither of these requires your permission and neither records or transmits anything.</p>
+  </section>
+
+  <section class="card" id="en-third">
+    <h2>6. Third parties and Apple</h2>
+    <p>We do not share information with third parties, because we do not have any information to share. There are no data processors, no cloud providers and no partners.</p>
+    <p>One honest caveat: HaruMeditation is distributed through the Apple App Store. When you download, update or interact with the app's App Store listing, Apple collects its own information about that transaction, and Apple may provide us with aggregated, anonymous statistics such as the number of downloads per country. That processing is carried out by Apple under Apple's own privacy policy and is outside our control. We never receive information that identifies you personally.</p>
+  </section>
+
+  <section class="card" id="en-children">
+    <h2>7. Children</h2>
+    <p>HaruMeditation is not directed to children under the age of 13, and we do not knowingly collect personal information from children, or, for that matter, from anyone of any age. If you are a parent or guardian and believe a child has provided personal information through the app, please contact us. Note that the app has no mechanism by which such information could reach us.</p>
+  </section>
+
+  <section class="card" id="en-rights">
+    <h2>8. Your privacy rights</h2>
+    <p>Depending on where you live, privacy laws grant you rights over your personal data. We honour all of them. In practice, because we hold no data about you, most requests are resolved instantly and locally.</p>
+    <h3>Brazil, LGPD</h3>
+    <p>Under Article 18 of the LGPD you have the right to confirmation of processing, access, correction, anonymisation, blocking or deletion, portability, information about data sharing, and revocation of consent. As we carry out no processing of your personal data, our answer to a confirmation or access request will always be that we hold no data about you.</p>
+    <h3>European Economic Area and United Kingdom, GDPR</h3>
+    <p>Under Articles 15 to 22 of the GDPR you have the right of access, rectification, erasure, restriction of processing, data portability and objection, as well as the right to lodge a complaint with your local supervisory authority. Again, we hold no personal data on which to act.</p>
+    <h3>California, CCPA and CPRA</h3>
+    <p>We do not collect any category of personal information, and we have <strong>never sold or shared personal information</strong>, as those terms are defined by the CCPA and CPRA. We do not use or disclose sensitive personal information. You will never be discriminated against for exercising a privacy right.</p>
+    <h3>How to exercise your rights</h3>
+    <p>To delete everything the app has stored, simply delete HaruMeditation from your device. iOS removes the app's local storage along with it. You are also welcome to write to <a href="mailto:angelo.netho@icloud.com">angelo.netho@icloud.com</a> with any request or question, and we will respond within 30 days.</p>
+  </section>
+
+  <section class="card" id="en-legal-basis">
+    <h2>9. Legal basis and international transfers</h2>
+    <p>No legal basis for processing is required, because we perform no processing of personal data. For the same reason there are no international data transfers, as nothing ever leaves your device.</p>
+  </section>
+
+  <section class="card" id="en-retention">
+    <h2>10. Retention and deletion</h2>
+    <p>The nickname, first-run flag and session dates described in section 3 remain on your device for as long as the app is installed. Deleting the app deletes them. We keep no copy, no backup and no archive, because we never receive them in the first place.</p>
+  </section>
+
+  <section class="card" id="en-security">
+    <h2>11. Security</h2>
+    <p>Data stored by the app is protected by the security of your device, namely iOS application sandboxing and full-device encryption when a passcode, Face ID or Touch ID is enabled. Because nothing is transmitted over a network, there is no transmission to intercept and no server of ours to breach. We nevertheless encourage you to keep your device passcode enabled and iOS up to date.</p>
+  </section>
+
+  <section class="card" id="en-changes">
+    <h2>12. Changes to this policy</h2>
+    <p>If the app ever changes in a way that affects your privacy, this policy will be updated before that change ships, and the date of last update at the top of this page will change accordingly. Material changes will also be noted in the App Store release notes. Continued use of the app after an update constitutes acceptance of the revised policy.</p>
+  </section>
+
+  <div class="doc-divider" id="en-terms"><span>Terms of Use</span></div>
+
+  <section class="card">
+    <h2>1. Acceptance of these terms</h2>
+    <p>By downloading, installing or using HaruMeditation, you agree to these Terms of Use. If you do not agree with them, please do not use the app.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Licence to use the app</h2>
+    <p>Subject to these terms, Angelo Andrioli Netho grants you a personal, limited, non-exclusive, non-transferable and revocable licence to install and use HaruMeditation on Apple devices that you own or control, for your own personal, non-commercial use.</p>
+    <p>This licence is granted in addition to, and is subject to, Apple's <em>Licensed Application End User License Agreement</em>. Where these terms conflict with Apple's standard agreement, Apple's terms prevail to the extent of the conflict.</p>
+  </section>
+
+  <section class="card highlight">
+    <p class="eyebrow">Important</p>
+    <h2>3. Health disclaimer</h2>
+    <p>HaruMeditation offers guided breathing exercises for general wellbeing and relaxation. It is <strong>not a medical device</strong> and does not provide medical advice, diagnosis or treatment. It is not a substitute for consultation with a qualified healthcare professional.</p>
+    <p>Breathing exercises can cause light-headedness, dizziness or tingling in some people. <strong>Stop immediately</strong> if you feel unwell, dizzy or short of breath, and resume normal breathing.</p>
+    <p>Consult a doctor before using the app if you are pregnant, or if you have a respiratory condition such as asthma or COPD, a cardiovascular condition, high or low blood pressure, epilepsy or a seizure disorder, a history of panic attacks, or any other medical condition.</p>
+    <p>Never use the app while driving, cycling, swimming, operating machinery or performing any activity in which a lapse of attention or loss of balance could cause harm. Use it seated or lying down in a safe place.</p>
+    <p>You use HaruMeditation at your own risk and remain solely responsible for your own health and safety.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>copy, modify, translate or create derivative works of the app</li>
+      <li>reverse engineer, decompile or disassemble it, except to the extent that such restriction is prohibited by applicable law</li>
+      <li>rent, lease, lend, sell, sublicense or redistribute the app</li>
+      <li>remove or alter any proprietary notice</li>
+      <li>use the app for any unlawful purpose</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. Intellectual property</h2>
+    <p>The app and all of its content, including its source code, name, logo, icon, visual design, illustrations, texts, sounds and music, is the property of Angelo Andrioli Netho and Haru Studios, or is used under licence, and is protected by Brazilian and international copyright law. No rights are transferred to you other than the limited licence described in section 2.</p>
+    <p>The <em>Chillax</em> typeface used in the app and on this page is © Indian Type Foundry and is used under its own licence.</p>
+  </section>
+
+  <section class="card">
+    <h2>6. Availability and changes to the app</h2>
+    <p>We may update, modify, suspend or discontinue HaruMeditation, in whole or in part, at any time and without prior notice or liability. We do not guarantee that the app will always be available or that it will be compatible with every future version of iOS.</p>
+  </section>
+
+  <section class="card">
+    <h2>7. Disclaimer of warranties</h2>
+    <p>To the fullest extent permitted by applicable law, HaruMeditation is provided <strong>as is</strong> and <strong>as available</strong>, without warranties of any kind, whether express or implied, including but not limited to implied warranties of merchantability, fitness for a particular purpose, accuracy and non-infringement. We do not warrant that the app will be uninterrupted, error-free or free of defects.</p>
+    <p>Nothing in these terms limits any right you may have as a consumer under mandatory provisions of applicable law, including the Brazilian Consumer Protection Code (Law No. 8.078/1990).</p>
+  </section>
+
+  <section class="card">
+    <h2>8. Limitation of liability</h2>
+    <p>To the fullest extent permitted by applicable law, Angelo Andrioli Netho and Haru Studios shall not be liable for any indirect, incidental, special, consequential or punitive damages, nor for any loss of data, profits or goodwill, arising out of or in connection with your use of or inability to use the app. This includes any physical discomfort or injury resulting from the improper performance of breathing exercises.</p>
+  </section>
+
+  <section class="card">
+    <h2>9. Apple</h2>
+    <p>You acknowledge that these terms are concluded between you and Angelo Andrioli Netho, operating as Haru Studios, only, and not with Apple Inc. Apple is not responsible for the app or its content. Apple has no obligation to furnish any maintenance or support services for the app, and is not responsible for addressing any claims relating to the app, including product liability claims, claims that the app fails to conform to any legal or regulatory requirement, and claims arising under consumer protection or similar legislation. In the event of any third-party claim that the app infringes intellectual property rights, Angelo Andrioli Netho, and not Apple, is solely responsible for its investigation, defence, settlement and discharge.</p>
+    <p>Apple and its subsidiaries are third-party beneficiaries of these terms and, upon your acceptance, will have the right to enforce them against you.</p>
+  </section>
+
+  <section class="card">
+    <h2>10. Governing law</h2>
+    <p>These terms are governed by the laws of the Federative Republic of Brazil, without regard to conflict-of-law rules. Any dispute shall be submitted to the competent courts of Brazil, without prejudice to any right you may have to bring proceedings in the courts of your own country of residence where mandatory consumer law so provides.</p>
+  </section>
+
+  <section class="card" id="en-contact">
+    <h2>11. Support and contact</h2>
+    <p>Support for HaruMeditation is provided by email, by the developer, in English and Portuguese. Write about anything: a bug, a crash, a suggestion, a privacy request or a question about these terms.</p>
+    <p>To help us reproduce a problem, it is useful to include your device model, your iOS version and the app version, which is shown on the app's App Store page. We aim to reply within a few business days, and within 30 days for privacy requests.</p>
+    <p><strong>Angelo Andrioli Netho, Haru Studios</strong><br>
+    <a href="mailto:angelo.netho@icloud.com">angelo.netho@icloud.com</a></p>
+  </section>
+
+</main>
+
+<!-- ============================= PORTUGUÊS ============================= -->
+<main data-lang="pt" hidden>
+
+  <div class="card highlight">
+    <p class="eyebrow">Em resumo</p>
+    <p><strong>O HaruMeditation não coleta nada.</strong> O app não tem contas, não faz nenhuma requisição de rede, não contém analytics, publicidade ou software de terceiros, e nunca transmite qualquer informação sua para lugar nenhum. Ele guarda apenas o seu apelido e em quais dias você concluiu uma sessão, e ambos ficam no seu dispositivo.</p>
+  </div>
+
+  <nav class="card toc" aria-label="Conteúdo">
+    <h2>Conteúdo</h2>
+    <ol>
+      <li><a href="#pt-who">Quem somos</a></li>
+      <li><a href="#pt-scope">Abrangência desta política</a></li>
+      <li><a href="#pt-device">Informações armazenadas no seu dispositivo</a></li>
+      <li><a href="#pt-nocollect">O que não coletamos</a></li>
+      <li><a href="#pt-permissions">Permissões do dispositivo</a></li>
+      <li><a href="#pt-third">Terceiros e Apple</a></li>
+      <li><a href="#pt-children">Crianças</a></li>
+      <li><a href="#pt-rights">Seus direitos (LGPD, GDPR, CCPA)</a></li>
+      <li><a href="#pt-legal-basis">Base legal e transferência internacional</a></li>
+      <li><a href="#pt-retention">Retenção e exclusão</a></li>
+      <li><a href="#pt-security">Segurança</a></li>
+      <li><a href="#pt-changes">Alterações desta política</a></li>
+      <li><a href="#pt-terms">Termos de Uso</a></li>
+      <li><a href="#pt-contact">Suporte e contato</a></li>
+    </ol>
+  </nav>
+
+  <div class="doc-divider"><span>Política de Privacidade</span></div>
+
+  <section class="card" id="pt-who">
+    <h2>1. Quem somos</h2>
+    <p>O HaruMeditation (internamente chamado de HaruFit) é um aplicativo de respiração e meditação para iOS desenvolvido e publicado por <strong>Angelo Andrioli Netho</strong>, desenvolvedor pessoa física que atua sob o nome fantasia <strong>Haru Studios</strong>, no Brasil.</p>
+    <p>Para os fins da Lei Geral de Proteção de Dados Pessoais (LGPD, Lei nº 13.709/2018) e do Regulamento Geral sobre a Proteção de Dados da União Europeia (GDPR), Angelo Andrioli Netho figuraria como controlador, ainda que, como explicado adiante, nenhum dado pessoal seja efetivamente tratado por nós.</p>
+    <p>Contato: <a href="mailto:angelo.netho@icloud.com">angelo.netho@icloud.com</a></p>
+  </section>
+
+  <section class="card" id="pt-scope">
+    <h2>2. Abrangência desta política</h2>
+    <p>Esta política se aplica ao aplicativo HaruMeditation para iOS e a este site. Ela explica quais informações o app manipula, onde essas informações ficam e quais direitos você tem.</p>
+    <p>Ela não se aplica à App Store da Apple nem a qualquer outro serviço ou site que você venha a acessar fora do aplicativo.</p>
+  </section>
+
+  <section class="card" id="pt-device">
+    <h2>3. Informações armazenadas no seu dispositivo</h2>
+    <p>O HaruMeditation guarda uma pequena quantidade de informação localmente no seu iPhone ou iPad, usando o armazenamento padrão de preferências do iOS. Essa informação nunca é enviada para nós nem para ninguém. Na íntegra, ela consiste em:</p>
+    <ul>
+      <li><strong>Um apelido.</strong> Um primeiro nome ou apelido opcional, de até 9 caracteres, que você pode digitar quando o app o cumprimenta pela primeira vez. Serve apenas para exibir uma saudação dentro do aplicativo.</li>
+      <li><strong>Um indicador de primeiro uso.</strong> Um valor simples de sim ou não que registra se o app já perguntou o seu apelido, para que não pergunte de novo.</li>
+      <li><strong>Datas das sessões concluídas.</strong> Uma lista de datas do calendário, por exemplo <em>2026-08-11</em>, em que você finalizou uma sessão de respiração. Serve para desenhar a sua sequência.</li>
+    </ul>
+    <p>Essa é a lista completa. Esses dados permanecem na área de armazenamento privada do app no seu dispositivo, não são copiados para nenhum servidor nosso e são apagados definitivamente quando você exclui o aplicativo.</p>
+  </section>
+
+  <section class="card" id="pt-nocollect">
+    <h2>4. O que não coletamos</h2>
+    <p>Preferimos ser explícitos, porque declarações sobre zelo com a privacidade costumam vir seguidas de longas listas de exceções. Aqui não há nenhuma. O HaruMeditation <strong>não</strong>:</p>
+    <ul>
+      <li>exige nem oferece conta, login, e-mail ou senha</li>
+      <li>coleta seu nome, e-mail, telefone, endereço ou data de nascimento</li>
+      <li>contém qualquer software de analytics, telemetria, relatório de falhas ou atribuição</li>
+      <li>contém publicidade, redes de anúncios ou compras dentro do app</li>
+      <li>usa identificadores de publicidade (IDFA), impressão digital de dispositivo ou qualquer forma de rastreamento entre apps ou sites</li>
+      <li>acessa sua localização, câmera, microfone, contatos, fotos, agenda, arquivos ou dados de saúde</li>
+      <li>lê nem grava no Apple Saúde e no HealthKit</li>
+      <li>usa iCloud, CloudKit ou qualquer banco de dados remoto</li>
+      <li>envia notificações push</li>
+      <li>faz qualquer requisição de rede, pois o app funciona inteiramente offline</li>
+      <li>inclui qualquer SDK, framework ou biblioteca de terceiros, já que o aplicativo é construído exclusivamente com frameworks da própria Apple</li>
+    </ul>
+    <p>Como nenhum dado pessoal sai do seu dispositivo, não há nada que possamos vender, compartilhar, perfilar ou perder.</p>
+  </section>
+
+  <section class="card" id="pt-permissions">
+    <h2>5. Permissões do dispositivo</h2>
+    <p>O HaruMeditation não solicita nenhuma permissão do sistema. Os únicos recursos do dispositivo que ele utiliza são a reprodução de áudios embutidos no próprio app, ou seja, música ambiente e sinais de respiração, e o retorno háptico. Nenhum dos dois exige sua autorização e nenhum deles grava ou transmite qualquer coisa.</p>
+  </section>
+
+  <section class="card" id="pt-third">
+    <h2>6. Terceiros e Apple</h2>
+    <p>Não compartilhamos informações com terceiros, porque não temos informação alguma para compartilhar. Não há operadores, provedores de nuvem nem parceiros.</p>
+    <p>Uma ressalva honesta: o HaruMeditation é distribuído pela App Store da Apple. Quando você baixa, atualiza ou interage com a página do app na App Store, a Apple coleta suas próprias informações sobre essa transação e pode nos fornecer estatísticas agregadas e anônimas, como o número de downloads por país. Esse tratamento é realizado pela Apple, sob a política de privacidade dela, e está fora do nosso controle. Nunca recebemos informações que identifiquem você pessoalmente.</p>
+  </section>
+
+  <section class="card" id="pt-children">
+    <h2>7. Crianças</h2>
+    <p>O HaruMeditation não é direcionado a crianças menores de 13 anos, e não coletamos conscientemente dados pessoais de crianças, nem, aliás, de pessoas de qualquer idade. Se você é pai, mãe ou responsável e acredita que uma criança forneceu dados pessoais por meio do aplicativo, entre em contato conosco. Observe que o app não possui nenhum mecanismo pelo qual tal informação pudesse chegar até nós.</p>
+  </section>
+
+  <section class="card" id="pt-rights">
+    <h2>8. Seus direitos</h2>
+    <p>Dependendo de onde você mora, as leis de proteção de dados garantem direitos sobre seus dados pessoais. Nós respeitamos todos eles. Na prática, como não guardamos nenhum dado sobre você, quase todos os pedidos se resolvem imediatamente e localmente.</p>
+    <h3>Brasil, LGPD</h3>
+    <p>Nos termos do art. 18 da LGPD, você tem direito à confirmação da existência de tratamento, ao acesso aos dados, à correção, à anonimização, ao bloqueio ou à eliminação, à portabilidade, à informação sobre compartilhamento e à revogação do consentimento. Como não realizamos nenhum tratamento dos seus dados pessoais, nossa resposta a um pedido de confirmação ou de acesso será sempre a de que não possuímos dado algum a seu respeito.</p>
+    <h3>Espaço Econômico Europeu e Reino Unido, GDPR</h3>
+    <p>Nos termos dos artigos 15 a 22 do GDPR, você tem direito de acesso, retificação, apagamento, limitação do tratamento, portabilidade e oposição, além do direito de apresentar reclamação à autoridade de controle do seu país. Novamente, não há dados pessoais sobre os quais possamos agir.</p>
+    <h3>Califórnia, CCPA e CPRA</h3>
+    <p>Não coletamos nenhuma categoria de informação pessoal e <strong>nunca vendemos nem compartilhamos informações pessoais</strong>, conforme esses termos são definidos pela CCPA e pela CPRA. Não utilizamos nem divulgamos informações pessoais sensíveis. Você jamais será discriminado por exercer um direito de privacidade.</p>
+    <h3>Como exercer seus direitos</h3>
+    <p>Para apagar tudo o que o app armazenou, basta excluir o HaruMeditation do seu dispositivo. O iOS remove o armazenamento local do aplicativo junto com ele. Você também pode escrever para <a href="mailto:angelo.netho@icloud.com">angelo.netho@icloud.com</a> com qualquer pedido ou dúvida, e responderemos em até 30 dias.</p>
+  </section>
+
+  <section class="card" id="pt-legal-basis">
+    <h2>9. Base legal e transferência internacional</h2>
+    <p>Não é necessária nenhuma base legal para tratamento, porque não realizamos tratamento de dados pessoais. Pela mesma razão, não há transferência internacional de dados, já que nada jamais sai do seu dispositivo.</p>
+  </section>
+
+  <section class="card" id="pt-retention">
+    <h2>10. Retenção e exclusão</h2>
+    <p>O apelido, o indicador de primeiro uso e as datas de sessões descritos na seção 3 permanecem no seu dispositivo enquanto o app estiver instalado. Excluir o aplicativo exclui esses dados. Não mantemos cópia, backup nem arquivo, porque nunca chegamos a recebê-los.</p>
+  </section>
+
+  <section class="card" id="pt-security">
+    <h2>11. Segurança</h2>
+    <p>Os dados guardados pelo app são protegidos pela segurança do seu próprio dispositivo, ou seja, pelo isolamento de aplicativos do iOS e pela criptografia integral do aparelho quando há código de acesso, Face ID ou Touch ID ativado. Como nada é transmitido pela rede, não há transmissão a ser interceptada nem servidor nosso a ser invadido. Ainda assim, recomendamos manter o código de acesso do aparelho ativo e o iOS atualizado.</p>
+  </section>
+
+  <section class="card" id="pt-changes">
+    <h2>12. Alterações desta política</h2>
+    <p>Se o aplicativo mudar de alguma forma que afete sua privacidade, esta política será atualizada antes que essa mudança seja publicada, e a data de última atualização no topo desta página será alterada. Mudanças relevantes também serão indicadas nas notas de versão da App Store. O uso continuado do app após uma atualização representa a aceitação da política revisada.</p>
+  </section>
+
+  <div class="doc-divider" id="pt-terms"><span>Termos de Uso</span></div>
+
+  <section class="card">
+    <h2>1. Aceitação destes termos</h2>
+    <p>Ao baixar, instalar ou usar o HaruMeditation, você concorda com estes Termos de Uso. Se não concordar com eles, não utilize o aplicativo.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Licença de uso</h2>
+    <p>Sujeita a estes termos, Angelo Andrioli Netho concede a você uma licença pessoal, limitada, não exclusiva, intransferível e revogável para instalar e usar o HaruMeditation em dispositivos Apple de sua propriedade ou sob seu controle, para uso pessoal e não comercial.</p>
+    <p>Esta licença é concedida em complemento e sujeição ao <em>Licensed Application End User License Agreement</em> da Apple. Havendo conflito entre estes termos e o acordo padrão da Apple, prevalecem os termos da Apple na exata medida do conflito.</p>
+  </section>
+
+  <section class="card highlight">
+    <p class="eyebrow">Importante</p>
+    <h2>3. Aviso de saúde</h2>
+    <p>O HaruMeditation oferece exercícios guiados de respiração voltados ao bem-estar geral e ao relaxamento. Ele <strong>não é um dispositivo médico</strong> e não fornece aconselhamento médico, diagnóstico ou tratamento. Não substitui a consulta a um profissional de saúde qualificado.</p>
+    <p>Exercícios de respiração podem causar tontura, vertigem ou formigamento em algumas pessoas. <strong>Interrompa imediatamente</strong> se sentir mal-estar, tontura ou falta de ar, e retome a respiração normal.</p>
+    <p>Consulte um médico antes de usar o app se você estiver grávida ou tiver condição respiratória, como asma ou DPOC, condição cardiovascular, pressão alta ou baixa, epilepsia ou distúrbio convulsivo, histórico de crises de pânico, ou qualquer outra condição de saúde.</p>
+    <p>Nunca use o aplicativo dirigindo, pedalando, nadando, operando máquinas ou realizando qualquer atividade em que uma queda de atenção ou perda de equilíbrio possa causar dano. Use-o sentado ou deitado, em local seguro.</p>
+    <p>Você usa o HaruMeditation por sua própria conta e risco e permanece o único responsável pela sua saúde e segurança.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Uso aceitável</h2>
+    <p>Você concorda em não:</p>
+    <ul>
+      <li>copiar, modificar, traduzir ou criar obras derivadas do aplicativo</li>
+      <li>fazer engenharia reversa, descompilar ou desmontar o app, exceto na medida em que tal restrição seja vedada pela legislação aplicável</li>
+      <li>alugar, arrendar, emprestar, vender, sublicenciar ou redistribuir o aplicativo</li>
+      <li>remover ou alterar avisos de propriedade</li>
+      <li>utilizar o app para qualquer finalidade ilícita</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>5. Propriedade intelectual</h2>
+    <p>O aplicativo e todo o seu conteúdo, incluindo código-fonte, nome, logotipo, ícone, design visual, ilustrações, textos, sons e músicas, são de propriedade de Angelo Andrioli Netho e da Haru Studios, ou são utilizados sob licença, e estão protegidos pela legislação brasileira e internacional de direitos autorais. Nenhum direito é transferido a você além da licença limitada descrita na seção 2.</p>
+    <p>A fonte tipográfica <em>Chillax</em>, usada no aplicativo e nesta página, é © Indian Type Foundry e é utilizada sob a licença dela.</p>
+  </section>
+
+  <section class="card">
+    <h2>6. Disponibilidade e alterações do aplicativo</h2>
+    <p>Podemos atualizar, modificar, suspender ou descontinuar o HaruMeditation, no todo ou em parte, a qualquer momento e sem aviso prévio ou responsabilidade. Não garantimos que o aplicativo estará sempre disponível nem que será compatível com toda versão futura do iOS.</p>
+  </section>
+
+  <section class="card">
+    <h2>7. Isenção de garantias</h2>
+    <p>Na máxima extensão permitida pela legislação aplicável, o HaruMeditation é fornecido <strong>no estado em que se encontra</strong> e <strong>conforme disponível</strong>, sem garantias de qualquer natureza, expressas ou implícitas, incluindo, sem limitação, garantias implícitas de comercialização, adequação a uma finalidade específica, exatidão e não violação. Não garantimos que o aplicativo funcionará sem interrupções, erros ou defeitos.</p>
+    <p>Nada nestes termos limita os direitos que você tenha como consumidor por força de normas cogentes da legislação aplicável, inclusive o Código de Defesa do Consumidor (Lei nº 8.078/1990).</p>
+  </section>
+
+  <section class="card">
+    <h2>8. Limitação de responsabilidade</h2>
+    <p>Na máxima extensão permitida pela legislação aplicável, Angelo Andrioli Netho e a Haru Studios não serão responsáveis por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos, nem por perda de dados, lucros ou reputação, decorrentes ou relacionados ao uso ou à impossibilidade de uso do aplicativo. Isso inclui qualquer desconforto físico ou lesão resultante da execução inadequada de exercícios respiratórios.</p>
+  </section>
+
+  <section class="card">
+    <h2>9. Apple</h2>
+    <p>Você reconhece que estes termos são celebrados exclusivamente entre você e Angelo Andrioli Netho, atuando como Haru Studios, e não com a Apple Inc. A Apple não é responsável pelo aplicativo nem pelo seu conteúdo. A Apple não tem qualquer obrigação de prestar serviços de manutenção ou suporte relativos ao aplicativo, nem é responsável por tratar reclamações relacionadas ao app, incluindo reclamações de responsabilidade pelo produto, alegações de que o aplicativo não atende a exigências legais ou regulatórias e reclamações fundadas em legislação de defesa do consumidor ou similar. Na hipótese de reclamação de terceiro alegando que o aplicativo viola direitos de propriedade intelectual, Angelo Andrioli Netho, e não a Apple, será o único responsável pela investigação, defesa, acordo e quitação.</p>
+    <p>A Apple e suas subsidiárias são beneficiárias terceiras destes termos e, mediante sua aceitação, terão o direito de exigir o cumprimento deles perante você.</p>
+  </section>
+
+  <section class="card">
+    <h2>10. Lei aplicável</h2>
+    <p>Estes termos são regidos pelas leis da República Federativa do Brasil, sem consideração a regras de conflito de leis. Qualquer controvérsia será submetida aos foros competentes do Brasil, sem prejuízo do direito que você tenha de ajuizar ação nos tribunais do seu país de residência quando a legislação consumerista assim determinar.</p>
+  </section>
+
+  <section class="card" id="pt-contact">
+    <h2>11. Suporte e contato</h2>
+    <p>O suporte do HaruMeditation é prestado por e-mail, pelo próprio desenvolvedor, em português e em inglês. Escreva sobre qualquer assunto: um erro, um travamento, uma sugestão, um pedido relativo à privacidade ou uma dúvida sobre estes termos.</p>
+    <p>Para nos ajudar a reproduzir um problema, é útil informar o modelo do seu aparelho, a versão do iOS e a versão do aplicativo, que aparece na página do app na App Store. Procuramos responder em poucos dias úteis, e em até 30 dias no caso de pedidos relativos à privacidade.</p>
+    <p><strong>Angelo Andrioli Netho, Haru Studios</strong><br>
+    <a href="mailto:angelo.netho@icloud.com">angelo.netho@icloud.com</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Haru Studios. Angelo Andrioli Netho.</p>
+  <p data-lang="en">HaruMeditation for iOS</p>
+  <p data-lang="pt" hidden>HaruMeditation para iOS</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var STORAGE_KEY = "harulang";
+  var buttons = document.querySelectorAll("[data-set-lang]");
+
+  function apply(lang) {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.querySelectorAll("[data-lang]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-lang") !== lang;
+    });
+    buttons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-set-lang") === lang));
+    });
+  }
+
+  var stored;
+  try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { stored = null; }
+  var initial = stored === "pt" || stored === "en"
+    ? stored
+    : ((navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt" : "en");
+  apply(initial);
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var lang = btn.getAttribute("data-set-lang");
+      apply(lang);
+      try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

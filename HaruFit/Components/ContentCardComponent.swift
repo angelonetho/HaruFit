@@ -9,7 +9,7 @@ import SwiftUI
 
 struct ContentCardComponent: View {
     
-    var imageName: String = "Image1"
+    var imageName: String = "TropicalBeach"
     var title: String = String(localized: "Balance")
     var description: String = String(localized: "Relax your body and be more fully present")
     
