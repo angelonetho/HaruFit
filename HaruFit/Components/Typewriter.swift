@@ -50,7 +50,7 @@ struct Typewriter: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     type(sessionID: typingSessionID)
                     
-                    AudioManager.shared.playSFX(named: "MenuButtonSound")
+                    AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
                 }
             }
     }

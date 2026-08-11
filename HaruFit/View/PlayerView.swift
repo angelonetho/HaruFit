@@ -97,7 +97,7 @@ struct PlayerView: View {
                 if value.wrappedValue > range.lowerBound {
                     value.wrappedValue -= 1
                     UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                    AudioManager.shared.playSFX(named: "SmallButtonFX")
+                    AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                 }
             }) {
                 Image("SmallButton")
@@ -119,7 +119,7 @@ struct PlayerView: View {
                 if value.wrappedValue < range.upperBound {
                     value.wrappedValue += 1
                     UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                    AudioManager.shared.playSFX(named: "SmallButtonFX")
+                    AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                 }
             }) {
                 Image("SmallButton")
@@ -147,7 +147,7 @@ struct PlayerView: View {
                             withAnimation(.easeInOut(duration: 0.4)) {
                                 presentPlayer = false
                                 
-                                AudioManager.shared.playSFX(named: "Return")
+                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
                                 UIImpactFeedbackGenerator(style: .soft).impactOccurred()
                                 
                                 runner?.stop()
@@ -192,7 +192,7 @@ struct PlayerView: View {
                                 self.cycles -= 1
                                 
                                 UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                AudioManager.shared.playSFX(named: "SmallButtonFX")
+                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                             }
                         }) {
                             Image("SmallButton")
@@ -236,7 +236,7 @@ struct PlayerView: View {
                         Button(action: {
                             self.cycles += 1
                             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                            AudioManager.shared.playSFX(named: "SmallButtonFX")
+                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                         }) {
                             Image("SmallButton")
                                 .frame(width: 52, height: 52)
@@ -288,7 +288,7 @@ struct PlayerView: View {
                     
                     if (!isRunning) {
                         Button(action: {
-                            AudioManager.shared.playSFX(named: "MenuButtonSound")
+                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
                             UIImpactFeedbackGenerator(style: .medium).impactOccurred()
                             
                             withAnimation(.easeInOut(duration: 0.35)) {
@@ -337,7 +337,7 @@ struct PlayerView: View {
                                 },
                                 onComplete: {
                                     StreakStore.shared.recordCompletion()
-                                    AudioManager.shared.playSFX(named: "SmallButtonFX")
+                                    AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                                     withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
                                         showSessionEnding = true
                                     }
@@ -374,7 +374,7 @@ struct PlayerView: View {
                                     isPaused.toggle()
                                 }
                                 
-                                AudioManager.shared.playSFX(named: "MenuButtonSound")
+                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
                                 
                                 runner?.resumeSession()
                             }) {
@@ -395,7 +395,7 @@ struct PlayerView: View {
                                     isPaused.toggle()
                                 }
                                 
-                                AudioManager.shared.playSFX(named: "MenuButtonSound")
+                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
                                 
                                 runner?.pauseSession()
                             }) {

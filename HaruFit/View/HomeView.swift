@@ -24,7 +24,7 @@ struct HomeView: View {
 
         selectedTechnique = technique
 
-        AudioManager.shared.playSFX(named: "Select")
+        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
 
         hideView = true
 
@@ -86,7 +86,7 @@ struct HomeView: View {
                 .padding(16)
                 .onAppear() {
                     
-                    AudioManager.shared.playSound(named: "LazyAfternoons")
+                    AudioManager.shared.playSound(named: "The_Last_Sliver_of_Day")
 
                     withAnimation(.easeInOut(duration: 0.7)) {
                         opacity = 1.0
