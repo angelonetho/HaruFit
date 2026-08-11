@@ -48,7 +48,7 @@ extension BreathingTechnique {
         id: "equilibrio",
         title: String(localized: "Balance"),
         description: String(localized: "Relax your body and be more fully present"),
-        imageName: "Mockup1",
+        imageName: "Image1",
         inhale: 5, holdAfterInhale: 0, exhale: 5, holdAfterExhale: 0,
         defaultCycles: 6
     )
@@ -57,7 +57,7 @@ extension BreathingTechnique {
         id: "vigor",
         title: String(localized: "Vigor"),
         description: String(localized: "Strengthen your body and restore your vital energy"),
-        imageName: "Mockup2",
+        imageName: "Image2",
         inhale: 6, holdAfterInhale: 0, exhale: 4, holdAfterExhale: 0,
         defaultCycles: 8
     )
@@ -66,7 +66,7 @@ extension BreathingTechnique {
         id: "foco",
         title: String(localized: "Focus"),
         description: String(localized: "Concentrate more and improve your performance"),
-        imageName: "Mockup3",
+        imageName: "Image3",
         inhale: 4, holdAfterInhale: 4, exhale: 4, holdAfterExhale: 4,
         defaultCycles: 5
     )
@@ -75,7 +75,7 @@ extension BreathingTechnique {
         id: "relaxamento",
         title: String(localized: "Relaxation"),
         description: String(localized: "Calm your mind and relieve stress"),
-        imageName: "Mockup4",
+        imageName: "Image4",
         inhale: 4, holdAfterInhale: 7, exhale: 8, holdAfterExhale: 0,
         defaultCycles: 4
     )
@@ -84,7 +84,7 @@ extension BreathingTechnique {
         id: "custom",
         title: String(localized: "Free"),
         description: String(localized: "Create your own rhythm and explore how you feel"),
-        imageName: "Mockup1",
+        imageName: "Image1",
         inhale: 4, holdAfterInhale: 4, exhale: 4, holdAfterExhale: 4,
         defaultCycles: 6,
         isCustom: true

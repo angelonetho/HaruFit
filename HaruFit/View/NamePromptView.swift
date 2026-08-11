@@ -42,6 +42,7 @@ struct NamePromptView: View {
             }
         }
         .onAppear {
+            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_notifications_popup_window_pitch_shift_quirky")
             draft = store.name ?? ""
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                 isFieldFocused = true
@@ -88,7 +89,7 @@ struct NamePromptView: View {
 
     private func save() {
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-        AudioManager.shared.playSFX(named: "Select")
+        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
 
         store.save(name: draft)
         dismiss()
@@ -96,7 +97,7 @@ struct NamePromptView: View {
 
     private func skip() {
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-        AudioManager.shared.playSFX(named: "Return")
+        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
 
         store.skip()
         dismiss()
@@ -165,7 +166,7 @@ private struct DashedNameField: View {
                     let added = newValue.count == oldValue.count + 1 && oldValue.count < slotCount
                     let removed = newValue.count == oldValue.count - 1 && oldValue.count <= slotCount
                     if added || removed {
-                        AudioManager.shared.playSFX(named: "SmallButtonFX")
+                        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                         UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     }
                 }

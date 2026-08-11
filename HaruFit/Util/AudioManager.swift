@@ -50,7 +50,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
     
     func playSound(named: String) {
-        guard let url = Bundle.main.url(forResource: named, withExtension: "mp3") else {
+        guard let url = Bundle.main.url(forResource: named, withExtension: "wav") else {
             print("Audio file not found")
             return
         }
@@ -70,7 +70,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
 
     
     func playSFX(named: String) {
-        guard let url = Bundle.main.url(forResource: named, withExtension: "mp3") else {
+        guard let url = Bundle.main.url(forResource: named, withExtension: "wav") else {
             print("Audio file not found")
             return
         }
@@ -112,7 +112,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
     
     func playSpecialSFX(named: String, duration: TimeInterval, fadeOutDuration: TimeInterval = 1) {
-        guard let url = Bundle.main.url(forResource: named, withExtension: "mp3") else {
+        guard let url = Bundle.main.url(forResource: named, withExtension: "wav") else {
             print("Audio file not found")
             return
         }
@@ -161,7 +161,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
 
     
     // MARK: - Tick utilitário
-    func prepareTick(named: String = "tick", ext: String = "mp3", volume: Float = 0.9) {
+    func prepareTick(named: String = "tick", ext: String = "wav", volume: Float = 0.9) {
         guard let url = Bundle.main.url(forResource: named, withExtension: ext) else { return }
         do {
             try tickPlayer = AVAudioPlayer(contentsOf: url)

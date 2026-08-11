@@ -45,7 +45,7 @@ struct SessionEndingView: View {
             
             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
             
-            AudioManager.shared.playSFX(named: "Return")
+            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
         }
     }
 }

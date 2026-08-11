@@ -47,7 +47,7 @@ struct WelcomeCardPillComponent: View {
                 .contentShape(Rectangle())
                 .onTapGesture {
                     UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                    AudioManager.shared.playSFX(named: "Select")
+                    AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
                     showNamePrompt = true
                 }
                 .onAppear {
