@@ -36,8 +36,17 @@ struct PlayerView: View {
         self._customRest = State(initialValue: technique.holdAfterExhale)
     }
 
-    private let maxCircleSize: CGFloat = 192
-    private let minCircleSize: CGFloat = 96
+    /// Width of the design box the player is laid out in, tracked so the
+    /// breathing circle and its two buttons always fit on one row.
+    @State private var containerWidth: CGFloat = HaruLayout.contentWidth
+
+    /// 192pt at the design width, shrinking on narrower screens so the
+    /// minus/plus buttons (52pt each) and their 24pt gaps still fit.
+    private var maxCircleSize: CGFloat {
+        max(128, min(192, containerWidth - 184))
+    }
+    private var minCircleSize: CGFloat { maxCircleSize / 2 }
+
     @State private var circleSize: CGFloat = 192
     @State private var circleOpacity: Double = 1.0
     
@@ -135,227 +144,277 @@ struct PlayerView: View {
     }
 
     var body: some View {
-        ZStack {
-            StripedBackground()
-                .ignoresSafeArea()
+        GeometryReader { proxy in
+            ZStack {
+                StripedBackground()
+                    .ignoresSafeArea()
+
+                playerContent
+                    .phoneSizedContent()
+
+                if showSessionEnding {
+                    SessionEndingView(presentPlayer: $presentPlayer)
+                        .transition(.opacity)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .onAppear { applyContainerWidth(proxy.size.width) }
+            .onChange(of: proxy.size.width) { _, newValue in
+                applyContainerWidth(newValue)
+            }
+        }
+    }
+
+    /// Keeps the circle sized to the window, but never resizes it mid-session —
+    /// the diameter is being animated between phases at that point.
+    private func applyContainerWidth(_ width: CGFloat) {
+        containerWidth = min(width, HaruLayout.contentWidth)
+        if !isRunning {
+            circleSize = maxCircleSize
+        }
+    }
+
+    private var playerContent: some View {
+        VStack(alignment: .center ,spacing: 0) {
             
-            VStack(alignment: .center ,spacing: 0) {
-                
-                ZStack {
-                    HStack() {
-                        Button(action: {
-                            withAnimation(.easeInOut(duration: 0.4)) {
-                                presentPlayer = false
-                                
-                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
-                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                
-                                runner?.stop()
-                            }
-                        }) {
-                            Image("SmallButton")
-                                .resizable()
-                                .frame(width: 48, height: 48)
-                                .padding(.bottom, -8)
-                                .overlay(
-                                    Image(systemName: "xmark")
-                                        .font(.system(size: 16, weight: .medium, design: .rounded))
-                                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.50))
-                                    
-                                )
+            ZStack {
+                HStack() {
+                    Button(action: {
+                        withAnimation(.easeInOut(duration: 0.4)) {
+                            presentPlayer = false
+                            
+                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
+                            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                            
+                            runner?.stop()
                         }
-                        
-                        Spacer()
+                    }) {
+                        Image("SmallButton")
+                            .resizable()
+                            .frame(width: 48, height: 48)
+                            .padding(.bottom, -8)
+                            .overlay(
+                                Image(systemName: "xmark")
+                                    .font(.system(size: 16, weight: .medium, design: .rounded))
+                                    .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.50))
+                                
+                            )
                     }
                     
-                    Text(title)
-                        .font(
-                            Font.system(size: 32, weight: .bold, design: .rounded)
-                        )
-                        .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
-                    
+                    Spacer()
                 }
-                .padding(24)
                 
-                Spacer()
-                    .frame(height: 116)
+                Text(title)
+                    .font(
+                        Font.system(size: 32, weight: .bold, design: .rounded)
+                    )
+                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
                 
-                VStack(spacing: 8) {
-                    
-                    Text(currentPhaseString)
-                        .font(.system(size: 24, weight: .medium, design: .rounded))
-                        .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
-                    
-                    HStack(spacing: 24) {
-                        Button(action: {
-                            if (cycles - 1 != 0) {
-                                self.cycles -= 1
-                                
-                                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
-                            }
-                        }) {
-                            Image("SmallButton")
-                                .frame(width: 52, height: 52)
-                                .padding(.bottom, -8)
-                                .overlay(
-                                    Image(systemName: "minus")
-                                        .font(.system(size: 24, weight: .black, design: .rounded))
-                                        .foregroundColor(cycles == 1 ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
-                                    
-                                )
-                        }
-                        .opacity(isRunning ? 0 : 1)
-                        
-                        ZStack {
-                            Circle()
-                                .fill(Color(red: 1, green: 0.76, blue: 0.98))
-                                .frame(width: circleSize, height: circleSize)
-                                .opacity(circleOpacity)
+            }
+            .padding(24)
+            
+            // Elastic: keeps the designed gap when there is room, collapses when
+            // the window is shorter than an iPhone (iPadOS compatibility mode).
+            Spacer(minLength: 8)
+                .frame(maxHeight: 116)
+            
+            VStack(spacing: 8) {
+                
+                Text(currentPhaseString)
+                    .font(.system(size: 24, weight: .medium, design: .rounded))
+                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                
+                HStack(spacing: 24) {
+                    Button(action: {
+                        if (cycles - 1 != 0) {
+                            self.cycles -= 1
                             
-                            Circle()
-                                .strokeBorder(Color(red: 1, green: 0.53, blue: 0.97, opacity: 0.5), lineWidth: 2)
-                                .frame(width: maxCircleSize, height: maxCircleSize)
-                        }
-                        .frame(width: maxCircleSize, height: maxCircleSize)
-                        .overlay(
-                            Group {
-                                if !isRunning {
-                                    VStack {
-                                        Text("\(cycles)")
-                                            .font(Font.system(size: 40, weight: .black, design: .rounded))
-                                        Text("cycles")
-                                            .font(Font.system(size: 18, weight: .semibold, design: .rounded))
-                                    }
-                                    .foregroundStyle(.white)
-                                    .transition(.opacity)
-                                }
-                            }
-                        )
-                        
-                        Button(action: {
-                            self.cycles += 1
                             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
                             AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
-                        }) {
-                            Image("SmallButton")
-                                .frame(width: 52, height: 52)
-                                .padding(.bottom, -8)
-                                .overlay(
-                                    Image(systemName: "plus")
-                                        .font(.system(size: 24, weight: .black, design: .rounded))
-                                        .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
-                                )
                         }
-                        .opacity(isRunning ? 0 : 1)
-                        
+                    }) {
+                        Image("SmallButton")
+                            .frame(width: 52, height: 52)
+                            .padding(.bottom, -8)
+                            .overlay(
+                                Image(systemName: "minus")
+                                    .font(.system(size: 24, weight: .black, design: .rounded))
+                                    .foregroundColor(cycles == 1 ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                                
+                            )
                     }
+                    .opacity(isRunning ? 0 : 1)
                     
-                    Text(isRunning ? timerString : formatSecondsToMinutes(previewSeconds))
-                        .font(.system(size: 20, weight: .medium, design: .rounded))
-                        .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                    ZStack {
+                        Circle()
+                            .fill(Color(red: 1, green: 0.76, blue: 0.98))
+                            .frame(width: circleSize, height: circleSize)
+                            .opacity(circleOpacity)
+                        
+                        Circle()
+                            .strokeBorder(Color(red: 1, green: 0.53, blue: 0.97, opacity: 0.5), lineWidth: 2)
+                            .frame(width: maxCircleSize, height: maxCircleSize)
+                    }
+                    .frame(width: maxCircleSize, height: maxCircleSize)
+                    .overlay(
+                        Group {
+                            if !isRunning {
+                                VStack {
+                                    Text("\(cycles)")
+                                        .font(Font.system(size: 40, weight: .black, design: .rounded))
+                                    Text("cycles")
+                                        .font(Font.system(size: 18, weight: .semibold, design: .rounded))
+                                }
+                                .foregroundStyle(.white)
+                                .transition(.opacity)
+                            }
+                        }
+                    )
+                    
+                    Button(action: {
+                        self.cycles += 1
+                        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
+                    }) {
+                        Image("SmallButton")
+                            .frame(width: 52, height: 52)
+                            .padding(.bottom, -8)
+                            .overlay(
+                                Image(systemName: "plus")
+                                    .font(.system(size: 24, weight: .black, design: .rounded))
+                                    .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                            )
+                    }
+                    .opacity(isRunning ? 0 : 1)
+                    
                 }
                 
-                Spacer()
-                    .frame(height: 128-81)
+                Text(isRunning ? timerString : formatSecondsToMinutes(previewSeconds))
+                    .font(.system(size: 20, weight: .medium, design: .rounded))
+                    .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+            }
+            
+            Spacer(minLength: 8)
+                .frame(maxHeight: 47)
+            
+            VStack(spacing: 16) {
                 
-                VStack(spacing: 16) {
-                    
-                    if technique.isCustom {
-                        if !isRunning {
-                            customConfigView
-                                .transition(.opacity)
-                        }
-                    } else {
-                        Image("InfoCardComponent")
-                            .overlay(
-                                HStack(alignment: .center ,spacing: 8) {
-                                    Image(systemName: "info.circle")
-                                        .font(.system(size: 30, weight: .medium, design: .rounded))
-                                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25))
-                                    Typewriter(technique.patternText)
-                                        .font(
-                                            Font.system(size: 14, weight: .medium, design: .rounded)
-                                        )
-                                        .multilineTextAlignment(.leading)
-                                        .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
-                                }.padding(8)
-                            )
+                if technique.isCustom {
+                    if !isRunning {
+                        customConfigView
                             .transition(.opacity)
-                            .opacity(isRunning ? 0 : 1)
                     }
+                } else {
+                    Image("InfoCardComponent")
+                        .overlay(
+                            HStack(alignment: .center ,spacing: 8) {
+                                Image(systemName: "info.circle")
+                                    .font(.system(size: 30, weight: .medium, design: .rounded))
+                                    .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25))
+                                Typewriter(technique.patternText)
+                                    .font(
+                                        Font.system(size: 14, weight: .medium, design: .rounded)
+                                    )
+                                    .multilineTextAlignment(.leading)
+                                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            }.padding(8)
+                        )
+                        .transition(.opacity)
+                        .opacity(isRunning ? 0 : 1)
+                }
 
-                    
-                    if (!isRunning) {
-                        Button(action: {
-                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
-                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                            
-                            withAnimation(.easeInOut(duration: 0.35)) {
-                                isRunning = true
-                            }
-                            circleSize = minCircleSize
-                            circleOpacity = 1.0
-                            
-                            timerString = "\(formatSecondsToMinutes(previewSeconds))"
-                            
-                            print("Start session")
-                            
-                            AudioManager.shared.stopBGM(duration: 0.25)
-                            AudioManager.shared.prepareTick(named: "tick")
-                            
-                            runner = SessionAudioManager(
-                                details: details,
-                                onTick: { total, phase, left, cycle, totalTime in
-                                    
-                                    timerString = "\(formatSecondsToMinutes(totalTime - total))"
-                                },
+                
+                if (!isRunning) {
+                    Button(action: {
+                        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
+                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                        
+                        withAnimation(.easeInOut(duration: 0.35)) {
+                            isRunning = true
+                        }
+                        circleSize = minCircleSize
+                        circleOpacity = 1.0
+                        
+                        timerString = "\(formatSecondsToMinutes(previewSeconds))"
+                        
+                        print("Start session")
+                        
+                        AudioManager.shared.stopBGM(duration: 0.25)
+                        AudioManager.shared.prepareTick(named: "tick")
+                        
+                        runner = SessionAudioManager(
+                            details: details,
+                            onTick: { total, phase, left, cycle, totalTime in
                                 
-                                onPhaseChange: { phase, cycle in
-                                    // Labels/animacoes por fase
-                                    
-                                    currentPhaseString = phase.displayName
-                                    
-                                    let duration: Double
-                                    switch phase {
-                                    case .inhale:
-                                        duration = Double(details.inhaleDuration)
-                                        withAnimation(.easeInOut(duration: duration)) {
-                                            circleSize = maxCircleSize
-                                            circleOpacity = 1.0
-                                        }
-                                    case .exhale:
-                                        duration = Double(details.exhaleDuration)
-                                        withAnimation(.easeInOut(duration: duration)) {
-                                            circleSize = minCircleSize
-                                            circleOpacity = 0.35
-                                        }
-                                    case .hold, .rest:
-                                        // Mantém tamanho e opacidade atuais durante a pausa
-                                        break
-                                    }
-                                },
-                                onComplete: {
-                                    StreakStore.shared.recordCompletion()
-                                    AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
-                                    withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
-                                        showSessionEnding = true
-                                    }
-                                },
-                                onPhaseCue: { phase in
-                                    switch phase {
-                                    case .inhale: AudioManager.shared.playSpecialSFX(named: "inhale", duration: details.inhaleDuration)
-                                    case .hold:   AudioManager.shared.playSpecialSFX(named: "pause", duration: details.holdAfterInhaleDuration)
-                                    case .exhale: AudioManager.shared.playSpecialSFX(named: "exhale", duration: details.exhaleDuration)
-                                    case .rest:   AudioManager.shared.playSpecialSFX(named: "pause", duration: details.holdAfterExhaleDuration)
-                                    }
-                                },
-                                onTickPulse: {
-                                    AudioManager.shared.playTickPulse()
-                                }
-                            )
+                                timerString = "\(formatSecondsToMinutes(totalTime - total))"
+                            },
                             
-                            runner?.start()
+                            onPhaseChange: { phase, cycle in
+                                // Labels/animacoes por fase
+                                
+                                currentPhaseString = phase.displayName
+                                
+                                let duration: Double
+                                switch phase {
+                                case .inhale:
+                                    duration = Double(details.inhaleDuration)
+                                    withAnimation(.easeInOut(duration: duration)) {
+                                        circleSize = maxCircleSize
+                                        circleOpacity = 1.0
+                                    }
+                                case .exhale:
+                                    duration = Double(details.exhaleDuration)
+                                    withAnimation(.easeInOut(duration: duration)) {
+                                        circleSize = minCircleSize
+                                        circleOpacity = 0.35
+                                    }
+                                case .hold, .rest:
+                                    // Mantém tamanho e opacidade atuais durante a pausa
+                                    break
+                                }
+                            },
+                            onComplete: {
+                                StreakStore.shared.recordCompletion()
+                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
+                                withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
+                                    showSessionEnding = true
+                                }
+                            },
+                            onPhaseCue: { phase in
+                                switch phase {
+                                case .inhale: AudioManager.shared.playSpecialSFX(named: "inhale", duration: details.inhaleDuration)
+                                case .hold:   AudioManager.shared.playSpecialSFX(named: "pause", duration: details.holdAfterInhaleDuration)
+                                case .exhale: AudioManager.shared.playSpecialSFX(named: "exhale", duration: details.exhaleDuration)
+                                case .rest:   AudioManager.shared.playSpecialSFX(named: "pause", duration: details.holdAfterExhaleDuration)
+                                }
+                            },
+                            onTickPulse: {
+                                AudioManager.shared.playTickPulse()
+                            }
+                        )
+                        
+                        runner?.start()
+                    }) {
+                        Image("PinkButton")
+                            .frame(width: 123, height: 92)
+                            .padding(.bottom, -4)
+                            .padding(.top, 4)
+                            .overlay(
+                                Image(systemName: "play.fill")
+                                    .font(.system(size: 32, weight: .bold, design: .rounded))
+                                    .foregroundColor(.white)
+                            )
+                    }
+                } else {
+                    if (isPaused) {
+                        Button(action: {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                isPaused.toggle()
+                            }
+                            
+                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
+                            
+                            runner?.resumeSession()
                         }) {
                             Image("PinkButton")
                                 .frame(width: 123, height: 92)
@@ -366,63 +425,35 @@ struct PlayerView: View {
                                         .font(.system(size: 32, weight: .bold, design: .rounded))
                                         .foregroundColor(.white)
                                 )
+                                .transition(.opacity)
                         }
                     } else {
-                        if (isPaused) {
-                            Button(action: {
-                                withAnimation(.easeInOut(duration: 0.25)) {
-                                    isPaused.toggle()
-                                }
-                                
-                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
-                                
-                                runner?.resumeSession()
-                            }) {
-                                Image("PinkButton")
-                                    .frame(width: 123, height: 92)
-                                    .padding(.bottom, -4)
-                                    .padding(.top, 4)
-                                    .overlay(
-                                        Image(systemName: "play.fill")
-                                            .font(.system(size: 32, weight: .bold, design: .rounded))
-                                            .foregroundColor(.white)
-                                    )
-                                    .transition(.opacity)
+                        Button(action: {
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                isPaused.toggle()
                             }
-                        } else {
-                            Button(action: {
-                                withAnimation(.easeInOut(duration: 0.25)) {
-                                    isPaused.toggle()
-                                }
-                                
-                                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
-                                
-                                runner?.pauseSession()
-                            }) {
-                                Image("PinkButton")
-                                    .frame(width: 123, height: 92)
-                                    .padding(.bottom, -4)
-                                    .padding(.top, 4)
-                                    .overlay(
-                                        Image(systemName: "pause.fill")
-                                            .font(.system(size: 32, weight: .bold, design: .rounded))
-                                            .foregroundColor(.white)
-                                    )
-                                    .transition(.opacity)
-                            }
+                            
+                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
+                            
+                            runner?.pauseSession()
+                        }) {
+                            Image("PinkButton")
+                                .frame(width: 123, height: 92)
+                                .padding(.bottom, -4)
+                                .padding(.top, 4)
+                                .overlay(
+                                    Image(systemName: "pause.fill")
+                                        .font(.system(size: 32, weight: .bold, design: .rounded))
+                                        .foregroundColor(.white)
+                                )
+                                .transition(.opacity)
                         }
                     }
-                    
                 }
                 
-                Spacer()
             }
             
-            if (showSessionEnding) {
-                SessionEndingView(presentPlayer: $presentPlayer)
-                    .transition(.opacity)
-            }
-            
+            Spacer()
         }
     }
 }

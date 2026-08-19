@@ -38,6 +38,7 @@ struct SessionEndingView: View {
                     .multilineTextAlignment(.leading)
                     .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
             }
+            .phoneSizedContent()
             
         }
         .onTapGesture {

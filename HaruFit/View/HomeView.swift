@@ -11,10 +11,14 @@ struct HomeView: View {
     
     @State private var opacity = 0.0
     @State private var hideView = false
-    @State private var circleSize: CGFloat = 1000
+    @State private var circleSize: CGFloat = HomeView.revealDiameter
     @State private var showNamePrompt = false
 
     @ObservedObject private var profile = UserProfileStore.shared
+
+    /// Wide enough to cover any window the app can be presented in, including
+    /// a full-screen iPad.
+    private static let revealDiameter: CGFloat = 2400
 
     @Binding var presentPlayer: Bool
     @Binding var selectedTechnique: BreathingTechnique
@@ -102,6 +106,7 @@ struct HomeView: View {
                 }
                 
             }
+            .phoneSizedContent(limitHeight: false)
             
             LinearGradient(
                 stops: [
@@ -138,12 +143,12 @@ struct HomeView: View {
                 let duration: TimeInterval = 1.0
                 
                 withAnimation(.easeInOut(duration: duration)) {
-                    circleSize = newValue ? 0 : 512
+                    circleSize = newValue ? 0 : HomeView.revealDiameter
                 }
                 
                 DispatchQueue.main.asyncAfter(deadline: .now() + duration) {
                     
-                    circleSize = 1000
+                    circleSize = HomeView.revealDiameter
                 }
             }
             
