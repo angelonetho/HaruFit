@@ -13,8 +13,11 @@ struct HomeView: View {
     @State private var hideView = false
     @State private var circleSize: CGFloat = HomeView.revealDiameter
     @State private var showNamePrompt = false
+    @State private var showHistory = false
 
     @ObservedObject private var profile = UserProfileStore.shared
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// Wide enough to cover any window the app can be presented in, including
     /// a full-screen iPad.
@@ -23,12 +26,25 @@ struct HomeView: View {
     @Binding var presentPlayer: Bool
     @Binding var selectedTechnique: BreathingTechnique
 
+    private func openHistory() {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+        AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
+        showHistory = true
+    }
+
     private func selectTechnique(_ technique: BreathingTechnique) {
         UIImpactFeedbackGenerator(style: .soft).impactOccurred()
 
         selectedTechnique = technique
 
         AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_positive_item_unlocked_bright_bellish_04")
+
+        // The circle wipe is a full-screen motion effect; skip straight to the
+        // player when the user has asked the system to reduce motion.
+        guard !reduceMotion else {
+            presentPlayer = true
+            return
+        }
 
         hideView = true
 
@@ -49,15 +65,36 @@ struct HomeView: View {
                         .frame(height: 48)
                     
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Your streak")
-                            .font(
-                                Font.system(size: 24, weight: .semibold, design: .rounded)
-                            )
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
-                            .padding(.horizontal, 5)
-                        
-                        StreakCardComponent()
-                        
+                        HStack {
+                            Text("Your streak")
+                                .font(
+                                    Font.system(size: 24, weight: .semibold, design: .rounded)
+                                )
+                                .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+
+                            Spacer()
+
+                            Button {
+                                openHistory()
+                            } label: {
+                                HStack(spacing: 4) {
+                                    Image(systemName: "calendar")
+                                    Text("History")
+                                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                }
+                                .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                            }
+                            .accessibilityLabel(Text("Your practice history"))
+                        }
+                        .padding(.horizontal, 5)
+
+                        Button {
+                            openHistory()
+                        } label: {
+                            StreakCardComponent()
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Your practice history"))
                     }
                     .opacity(opacity)
                     
@@ -134,6 +171,9 @@ struct HomeView: View {
                 NamePromptView(store: profile, isPresented: $showNamePrompt)
                     .transition(.opacity)
             }
+        }
+        .sheet(isPresented: $showHistory) {
+            HistoryView()
         }
         .animation(.easeInOut(duration: 0.3), value: showNamePrompt)
         .onChange(of: hideView) { oldValue, newValue in

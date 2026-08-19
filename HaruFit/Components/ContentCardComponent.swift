@@ -66,6 +66,9 @@ struct ContentCardComponent: View {
         }
         .frame(width: 361, height: 108)
         .offset(y: 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("\(title). \(description)"))
+        .accessibilityAddTraits(.isButton)
         
     }
 }

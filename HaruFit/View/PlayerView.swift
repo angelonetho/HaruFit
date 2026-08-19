@@ -63,6 +63,10 @@ struct PlayerView: View {
     @State private var isPaused: Bool = false
     
     @State private var runner: SessionAudioManager?
+
+    /// When the current session started, so the finished session can be stored
+    /// with its real duration and handed to Health as a mindful session.
+    @State private var sessionStart: Date?
     
     @State private var currentPhaseString: String = " "
     
@@ -141,6 +145,19 @@ struct PlayerView: View {
                     )
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(Text("\(Int(value.wrappedValue)) seconds"))
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment:
+                if value.wrappedValue < range.upperBound { value.wrappedValue += 1 }
+            case .decrement:
+                if value.wrappedValue > range.lowerBound { value.wrappedValue -= 1 }
+            @unknown default:
+                break
+            }
+        }
     }
 
     var body: some View {
@@ -174,6 +191,33 @@ struct PlayerView: View {
         }
     }
 
+    /// Stores the finished session and mirrors it into Health.
+    private func finishSession() {
+        let end = Date()
+        let start = sessionStart ?? end.addingTimeInterval(-Double(previewSeconds))
+        sessionStart = nil
+
+        StreakStore.shared.record(
+            SessionRecord(
+                date: end,
+                techniqueId: technique.id,
+                techniqueTitle: technique.title,
+                cycles: cycles,
+                duration: end.timeIntervalSince(start)
+            )
+        )
+
+        let health = HealthKitManager.shared
+        if health.hasBeenAsked {
+            health.saveMindfulSession(start: start, end: end)
+        } else {
+            health.requestAuthorization { granted in
+                guard granted else { return }
+                health.saveMindfulSession(start: start, end: end)
+            }
+        }
+    }
+
     private var playerContent: some View {
         VStack(alignment: .center ,spacing: 0) {
             
@@ -200,6 +244,7 @@ struct PlayerView: View {
                                 
                             )
                     }
+                    .accessibilityLabel(Text("Close session"))
                     
                     Spacer()
                 }
@@ -244,6 +289,7 @@ struct PlayerView: View {
                             )
                     }
                     .opacity(isRunning ? 0 : 1)
+                    .accessibilityLabel(Text("Remove one cycle"))
                     
                     ZStack {
                         Circle()
@@ -270,6 +316,9 @@ struct PlayerView: View {
                             }
                         }
                     )
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text("Cycles"))
+                    .accessibilityValue(Text("\(cycles)"))
                     
                     Button(action: {
                         self.cycles += 1
@@ -286,6 +335,7 @@ struct PlayerView: View {
                             )
                     }
                     .opacity(isRunning ? 0 : 1)
+                    .accessibilityLabel(Text("Add one cycle"))
                     
                 }
                 
@@ -332,6 +382,7 @@ struct PlayerView: View {
                         withAnimation(.easeInOut(duration: 0.35)) {
                             isRunning = true
                         }
+                        sessionStart = Date()
                         circleSize = minCircleSize
                         circleOpacity = 1.0
                         
@@ -374,7 +425,7 @@ struct PlayerView: View {
                                 }
                             },
                             onComplete: {
-                                StreakStore.shared.recordCompletion()
+                                finishSession()
                                 AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                                 withAnimation(.spring(response: 0.4, dampingFraction: 0.9)) {
                                     showSessionEnding = true
@@ -405,6 +456,7 @@ struct PlayerView: View {
                                     .foregroundColor(.white)
                             )
                     }
+                    .accessibilityLabel(Text("Start session"))
                 } else {
                     if (isPaused) {
                         Button(action: {
@@ -427,6 +479,7 @@ struct PlayerView: View {
                                 )
                                 .transition(.opacity)
                         }
+                        .accessibilityLabel(Text("Resume session"))
                     } else {
                         Button(action: {
                             withAnimation(.easeInOut(duration: 0.25)) {
@@ -448,6 +501,7 @@ struct PlayerView: View {
                                 )
                                 .transition(.opacity)
                         }
+                        .accessibilityLabel(Text("Pause session"))
                     }
                 }
                 

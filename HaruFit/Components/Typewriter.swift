@@ -17,7 +17,9 @@ extension String {
 struct Typewriter: View {
     @State private var text: String = ""
     @State private var typingSessionID = UUID()
-    
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     let finalText: String
 
     init(_ content: String) {
@@ -37,8 +39,17 @@ struct Typewriter: View {
 
     var body: some View {
         Text(text)
+            // VoiceOver should read the finished sentence, not whatever the
+            // animation has typed out so far.
+            .accessibilityLabel(Text(finalText))
             .onAppear {
                 typingSessionID = UUID()
+
+                guard !reduceMotion else {
+                    text = finalText
+                    return
+                }
+
                 text = ""
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                     type(sessionID: typingSessionID)
@@ -46,6 +57,12 @@ struct Typewriter: View {
             }
             .onChange(of: finalText, initial: false) { _, _ in
                 typingSessionID = UUID()
+
+                guard !reduceMotion else {
+                    text = finalText
+                    return
+                }
+
                 text = ""
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     type(sessionID: typingSessionID)
