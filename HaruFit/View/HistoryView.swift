@@ -43,6 +43,8 @@ struct HistoryView: View {
                 .padding(.bottom, 24)
             }
             .phoneSizedContent(limitHeight: false)
+
+            ScrollEdgeFade()
         }
     }
 

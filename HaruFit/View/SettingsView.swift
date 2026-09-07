@@ -51,6 +51,8 @@ struct SettingsView: View {
                 .padding(.bottom, 24)
             }
             .phoneSizedContent(limitHeight: false)
+
+            ScrollEdgeFade()
         }
     }
 

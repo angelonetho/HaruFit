@@ -166,18 +166,7 @@ struct HomeView: View {
             }
             .phoneSizedContent(limitHeight: false)
             
-            LinearGradient(
-                stops: [
-                    Gradient.Stop(color: .white, location: 0.00),
-                    Gradient.Stop(color: Color(red: 0.85, green: 0.85, blue: 0.85).opacity(0), location: 0.10),
-                    Gradient.Stop(color: Color(red: 0.85, green: 0.85, blue: 0.85).opacity(0), location: 0.90),
-                    Gradient.Stop(color: .white, location: 1.00),
-                ],
-                startPoint: UnitPoint(x: 0.5, y: 0),
-                endPoint: UnitPoint(x: 0.5, y: 1)
-            )
-            .allowsHitTesting(false)
-            .ignoresSafeArea()
+            ScrollEdgeFade()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay(alignment: .center) {
