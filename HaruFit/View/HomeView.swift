@@ -14,6 +14,7 @@ struct HomeView: View {
     @State private var circleSize: CGFloat = HomeView.revealDiameter
     @State private var showNamePrompt = false
     @State private var showHistory = false
+    @State private var showSettings = false
 
     @ObservedObject private var profile = UserProfileStore.shared
 
@@ -61,8 +62,28 @@ struct HomeView: View {
             
             ScrollView() {
                 VStack(spacing: 24) {
-                    WelcomeCardPillComponent(showNamePrompt: $showNamePrompt)
-                        .frame(height: 48)
+                    // Top trailing is already the app's chrome corner — both
+                    // the history and player screens close from there — so the
+                    // one screen-level action Home has belongs in it too.
+                    HStack(spacing: 12) {
+                        WelcomeCardPillComponent(showNamePrompt: $showNamePrompt)
+                            .frame(height: 48)
+
+                        Button {
+                            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
+                            showSettings = true
+                        } label: {
+                            // SF Symbols take only size and weight from the
+                            // font; `design: .rounded` would be ignored here.
+                            Image(systemName: "gearshape.fill")
+                                .font(.system(size: 20, weight: .medium))
+                                .foregroundColor(Color.haruInk.opacity(0.5))
+                                .frame(width: 52, height: 52)
+                                .background(StickerSurface(shape: RoundedRectangle(cornerRadius: 16), fill: AnyShapeStyle(Color.white)))
+                        }
+                        .accessibilityLabel(Text("Settings"))
+                    }
                     
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
@@ -174,6 +195,9 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showHistory) {
             HistoryView()
+        }
+        .fullScreenCover(isPresented: $showSettings) {
+            SettingsView()
         }
         .animation(.easeInOut(duration: 0.3), value: showNamePrompt)
         .onChange(of: hideView) { oldValue, newValue in
