@@ -179,6 +179,19 @@ struct PlayerView: View {
             .onChange(of: proxy.size.width) { _, newValue in
                 applyContainerWidth(newValue)
             }
+            // A breathing session is watched, not touched, so the idle timer
+            // would lock the phone mid-session. `isRunning` is never cleared
+            // once a session starts, so the hold is released on completion and
+            // again on the way out, which also covers an unexpected exit.
+            .onChange(of: isRunning) { _, running in
+                UIApplication.shared.isIdleTimerDisabled = running
+            }
+            .onChange(of: showSessionEnding) { _, ending in
+                if ending { UIApplication.shared.isIdleTimerDisabled = false }
+            }
+            .onDisappear {
+                UIApplication.shared.isIdleTimerDisabled = false
+            }
         }
     }
 
