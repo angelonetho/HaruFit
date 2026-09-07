@@ -127,7 +127,7 @@ struct HomeView: View {
                 .padding(16)
                 .onAppear() {
                     
-                    AudioManager.shared.playSound(named: "The_Last_Sliver_of_Day")
+                    AmbientSoundStore.shared.startIfEnabled()
 
                     withAnimation(.easeInOut(duration: 0.7)) {
                         opacity = 1.0
