@@ -32,6 +32,13 @@ struct ContentCardComponent: View {
                         Font.system(size: 13, weight: .medium, design: .rounded)
                     )
                     .foregroundColor(.haruInk)
+                    // The design sets these descriptions on two lines, and the
+                    // longest of them clears the 159pt column by under 2pt. A
+                    // third line would leave a single word stranded under two
+                    // full ones, so hold the two and let the type give up a
+                    // fraction of a point instead.
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.9)
             }
             // Absorb the horizontal slack so the image pins left and the
             // arrow pins right; without this the whole row centers and
