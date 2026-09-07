@@ -44,8 +44,9 @@ struct TechniqueTotal: Identifiable, Hashable {
     let seconds: TimeInterval
 }
 
-/// One cell in the history screen's month grid. `date == nil` pads the row
-/// before the first of the month.
+/// One cell in the history screen's month grid. The grid always spans six
+/// weeks, so the cells either side of the month belong to its neighbours and
+/// are marked `isOutsideMonth` rather than left blank.
 struct MonthDay: Identifiable, Hashable {
     let id: Int
     let date: Date?
@@ -53,4 +54,5 @@ struct MonthDay: Identifiable, Hashable {
     let isCompleted: Bool
     let isToday: Bool
     let isFuture: Bool
+    let isOutsideMonth: Bool
 }

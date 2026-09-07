@@ -168,6 +168,15 @@ final class StreakStore: ObservableObject {
         return best
     }
 
+    /// Start of the month holding the earliest recorded day, if there is one.
+    /// The history calendar stops here going back — there is nothing before it.
+    var firstRecordedMonth: Date? {
+        completedDays
+            .compactMap { dayFormatter.date(from: $0) }
+            .min()
+            .flatMap { calendar.date(from: calendar.dateComponents([.year, .month], from: $0)) }
+    }
+
     /// Per-technique practice totals, most practiced first.
     var techniqueTotals: [TechniqueTotal] {
         Dictionary(grouping: sessions, by: \.techniqueId)
@@ -182,39 +191,42 @@ final class StreakStore: ObservableObject {
             .sorted { ($0.seconds, $0.title) > ($1.seconds, $1.title) }
     }
 
-    /// The month containing `reference` as a Sunday-first grid, padded with
-    /// empty leading cells so the first day lands under its weekday.
+    /// The month containing `reference` as a Sunday-first grid of six weeks.
+    /// The cells either side of the month are filled with its neighbours' days
+    /// rather than left blank, so the grid is always the same height without
+    /// leaving an empty band at the bottom of short months.
     func monthDays(for reference: Date) -> [MonthDay] {
         let today = calendar.startOfDay(for: Date())
         guard let monthStart = calendar.date(
             from: calendar.dateComponents([.year, .month], from: reference)
-        ), let range = calendar.range(of: .day, in: .month, for: monthStart) else {
+        ) else {
             return []
         }
 
         let leading = calendar.component(.weekday, from: monthStart) - calendar.firstWeekday
         let padding = (leading + 7) % 7
 
-        let blanks = (0..<padding).map {
-            MonthDay(id: -($0 + 1), date: nil, dayNumber: 0, isCompleted: false, isToday: false, isFuture: false)
+        guard let gridStart = calendar.date(byAdding: .day, value: -padding, to: monthStart) else {
+            return []
         }
 
-        let days = range.compactMap { day -> MonthDay? in
-            guard let date = calendar.date(byAdding: .day, value: day - 1, to: monthStart) else {
+        let month = calendar.component(.month, from: monthStart)
+
+        return (0..<42).compactMap { offset -> MonthDay? in
+            guard let date = calendar.date(byAdding: .day, value: offset, to: gridStart) else {
                 return nil
             }
             let start = calendar.startOfDay(for: date)
             return MonthDay(
-                id: day,
+                id: offset,
                 date: start,
-                dayNumber: day,
+                dayNumber: calendar.component(.day, from: start),
                 isCompleted: completedDays.contains(dayKey(for: start)),
                 isToday: calendar.isDate(start, inSameDayAs: today),
-                isFuture: start > today
+                isFuture: start > today,
+                isOutsideMonth: calendar.component(.month, from: start) != month
             )
         }
-
-        return blanks + days
     }
 
     /// Sunday-first very-short weekday symbols, matching `monthDays`.

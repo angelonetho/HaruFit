@@ -193,7 +193,7 @@ struct HomeView: View {
                     .transition(.opacity)
             }
         }
-        .sheet(isPresented: $showHistory) {
+        .fullScreenCover(isPresented: $showHistory) {
             HistoryView()
         }
         .fullScreenCover(isPresented: $showSettings) {

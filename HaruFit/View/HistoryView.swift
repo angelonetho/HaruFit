@@ -2,8 +2,9 @@
 //  HistoryView.swift
 //  HaruFit
 //
-//  The practice history: totals, a month-by-month calendar of breathing days,
-//  a per-technique breakdown, and the daily reminder and Health settings.
+//  The practice history screen: a month calendar of breathing days, a summary
+//  of totals and a per-technique breakdown. Presented full screen rather than
+//  as a sheet.
 //
 
 import SwiftUI
@@ -11,16 +12,15 @@ import SwiftUI
 struct HistoryView: View {
 
     @ObservedObject private var store = StreakStore.shared
-    @ObservedObject private var reminders = ReminderStore.shared
-    private let health = HealthKitManager.shared
 
     @Environment(\.dismiss) private var dismiss
 
     @State private var visibleMonth = Date()
-    @State private var healthConnected = HealthKitManager.shared.canWrite
 
     private let ink = Color(red: 0.31, green: 0.31, blue: 0.31)
-    private let accent = Color(red: 1, green: 0.53, blue: 0.97)
+    private let accent = Color.haruAccent
+
+    private let daySize: CGFloat = 32
 
     var body: some View {
         ZStack {
@@ -30,11 +30,16 @@ struct HistoryView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     header
-                    totals
+
+                    // No section title here: "History" above it already names
+                    // this content, and two stacked headings said the same
+                    // thing twice.
                     calendar
-                    techniques
-                    reminderSection
-                    healthSection
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        sectionTitle(String(localized: "Techniques"))
+                        techniques
+                    }
                 }
                 .padding(16)
                 .padding(.bottom, 24)
@@ -43,121 +48,132 @@ struct HistoryView: View {
         }
     }
 
-    // MARK: - Sections
+    // MARK: - Header
 
     private var header: some View {
         HStack {
-            Text("Your practice")
-                .font(.system(size: 28, weight: .bold, design: .rounded))
+            Text("History")
+                .font(.system(size: 32, weight: .bold, design: .rounded))
                 .foregroundColor(ink)
 
             Spacer()
 
-            Button {
-                UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
-                dismiss()
-            } label: {
-                Image("SmallButton")
-                    .resizable()
-                    .frame(width: 44, height: 44)
-                    .overlay(
-                        Image(systemName: "xmark")
-                            .font(.system(size: 15, weight: .medium, design: .rounded))
-                            .foregroundColor(ink.opacity(0.5))
-                    )
-            }
-            .accessibilityLabel(Text("Close"))
+            CloseButton { dismiss() }
         }
     }
 
-    private var totals: some View {
-        HStack(spacing: 12) {
-            statTile(value: "\(store.totalSessions)", label: String(localized: "Sessions"))
-            statTile(value: "\(Int((store.totalSeconds / 60).rounded()))", label: String(localized: "Minutes"))
-            statTile(value: "\(store.longestStreak)", label: String(localized: "Best streak"))
-        }
-        .accessibilityElement(children: .combine)
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 24, weight: .semibold, design: .rounded))
+            .foregroundColor(ink)
     }
 
-    private func statTile(value: String, label: String) -> some View {
-        VStack(spacing: 4) {
-            Text(value)
-                .font(Font.custom("Chillax Bold", size: 28))
-                .foregroundColor(accent)
-            Text(label)
-                .font(.system(size: 13, weight: .medium, design: .rounded))
-                .foregroundColor(ink.opacity(0.7))
-                .multilineTextAlignment(.center)
-        }
-        // Fixed height so a two-line label ("Best streak" in some languages)
-        // does not make its tile taller than the others.
-        .frame(maxWidth: .infinity, minHeight: 92)
-        .background(card)
-    }
+    // MARK: - Calendar
 
     private var calendar: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(spacing: 16) {
             HStack {
-                monthButton(systemName: "chevron.left", months: -1)
+                monthButton(months: -1, flipped: true, enabled: canShowPreviousMonth)
                     .accessibilityLabel(Text("Previous month"))
 
                 Spacer()
 
                 Text(monthTitle)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .font(.system(size: 24, weight: .semibold, design: .rounded))
                     .foregroundColor(ink)
 
                 Spacer()
 
-                monthButton(systemName: "chevron.right", months: 1)
+                monthButton(months: 1, flipped: false, enabled: canShowNextMonth)
                     .accessibilityLabel(Text("Next month"))
             }
 
             HStack(spacing: 0) {
                 ForEach(Array(store.weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                     Text(symbol)
-                        .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundColor(ink.opacity(0.45))
+                        .font(.system(size: 24, weight: .black, design: .rounded))
+                        .foregroundColor(ink.opacity(0.5))
                         .frame(maxWidth: .infinity)
                 }
             }
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 7), spacing: 6) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 17), count: 7), spacing: 12) {
                 ForEach(store.monthDays(for: visibleMonth)) { day in
                     dayCell(day)
                 }
             }
+
+            if store.totalSessions > 0 {
+                Divider().opacity(0.4)
+                typedSummary(streakText)
+            }
         }
-        .padding(16)
-        .background(card)
+        .haruCard()
     }
 
-    private func monthButton(systemName: String, months: Int) -> some View {
+    /// There is no practice to show past the current month, so the calendar
+    /// stops there rather than paging into empty future months.
+    private var canShowNextMonth: Bool {
+        Foundation.Calendar.current.compare(
+            visibleMonth, to: Date(), toGranularity: .month
+        ) == .orderedAscending
+    }
+
+    /// Going back stops at the first month with a session. With no sessions at
+    /// all there is nothing to anchor to, and disabling both arrows would leave
+    /// the calendar looking broken on a first run, so navigation stays open.
+    private var canShowPreviousMonth: Bool {
+        guard let first = store.firstRecordedMonth else { return true }
+        return Foundation.Calendar.current.compare(
+            visibleMonth, to: first, toGranularity: .month
+        ) == .orderedDescending
+    }
+
+    private func monthButton(months: Int, flipped: Bool, enabled: Bool) -> some View {
         Button {
             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
+            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
             if let next = Foundation.Calendar.current.date(byAdding: .month, value: months, to: visibleMonth) {
                 visibleMonth = next
             }
         } label: {
-            Image(systemName: systemName)
-                .font(.system(size: 16, weight: .bold, design: .rounded))
-                .foregroundColor(accent)
-                .frame(width: 32, height: 32)
+            Image("PinkArrow")
+                .resizable()
+                .frame(width: 15, height: 25)
+                .rotationEffect(.degrees(flipped ? 180 : 0))
+                .grayscale(enabled ? 0 : 1)
+                .opacity(enabled ? 1 : 0.35)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
         }
+        .disabled(!enabled)
+        .accessibilityHidden(!enabled)
     }
 
     private func dayCell(_ day: MonthDay) -> some View {
         ZStack {
             if day.date != nil {
-                Circle()
-                    .fill(day.isCompleted ? accent : ink.opacity(0.08))
+                if day.isCompleted {
+                    Image("PinkEllipse")
+                        .resizable()
+                        .frame(width: daySize, height: daySize)
+                } else {
+                    // A flat, near-invisible slot. The bevelled grey asset put
+                    // 30 opaque pucks on the card and left its own numeral at
+                    // ~1.9:1 contrast — heavy in bulk and unreadable up close.
+                    Circle().fill(ink.opacity(0.06))
+                }
+
                 Text("\(day.dayNumber)")
-                    .font(.system(size: 13, weight: day.isToday ? .black : .medium, design: .rounded))
-                    .foregroundColor(day.isCompleted ? .white : ink.opacity(day.isFuture ? 0.3 : 0.7))
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .foregroundColor(day.isCompleted ? .white : ink.opacity(0.75))
             }
         }
-        .frame(height: 34)
+        // Neighbouring months keep the grid six weeks tall without an empty
+        // band, but they recede so the month on show still reads as the month.
+        .opacity(day.isOutsideMonth ? 0.3 : 1)
+        .frame(width: daySize, height: daySize)
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityLabel(for: day))
         .accessibilityHidden(day.date == nil)
@@ -171,12 +187,60 @@ struct HistoryView: View {
             : Text("\(formatted), no session")
     }
 
-    private var techniques: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Techniques")
-                .font(.system(size: 20, weight: .semibold, design: .rounded))
-                .foregroundColor(ink)
+    // MARK: - Summary
 
+    /// A card footer. The finished sentence reserves the height so the typing
+    /// fills it in instead of growing the card line by line.
+    private func typedSummary(_ text: AttributedString) -> some View {
+        summaryLine(Text(text))
+            .opacity(0)
+            .accessibilityHidden(true)
+            .overlay(alignment: .topLeading) {
+                summaryLine(Typewriter(text))
+            }
+    }
+
+    private func summaryLine<Content: View>(_ content: Content) -> some View {
+        content
+            // Caption scale: the sentence closes the card, so it should read
+            // lighter than the content it is summarising.
+            .font(.system(size: 17, weight: .medium, design: .rounded))
+            .foregroundColor(ink.opacity(0.8))
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Closes the calendar: the pink run above it, said in words.
+    private var streakText: AttributedString {
+        let days = daysLabel(store.longestStreak)
+        return highlighting(String(localized: "Your longest streak is \(days)."), [days])
+    }
+
+    /// Closes the technique list: the sum of the rows above it. "In total"
+    /// keeps it from reading as a total for any single technique.
+    private var totalText: AttributedString {
+        let minutes = totalMinutesLabel
+        let sessions = sessionsLabel(store.totalSessions)
+        return highlighting(
+            String(localized: "In total, you've breathed for \(minutes) across \(sessions)."),
+            [minutes, sessions]
+        )
+    }
+
+    private func highlighting(_ sentence: String, _ parts: [String]) -> AttributedString {
+        var text = AttributedString(sentence)
+        for part in parts {
+            guard let range = text.range(of: part) else { continue }
+            text[range].foregroundColor = accent
+            text[range].font = .system(size: 17, weight: .bold, design: .rounded)
+        }
+        return text
+    }
+
+    // MARK: - Techniques, reminder, Health
+
+    private var techniques: some View {
+        Group {
             if store.techniqueTotals.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("No sessions yet")
@@ -187,8 +251,7 @@ struct HistoryView: View {
                         .foregroundColor(ink.opacity(0.6))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .background(card)
+                .haruCard()
             } else {
                 VStack(spacing: 0) {
                     ForEach(store.techniqueTotals) { total in
@@ -197,107 +260,53 @@ struct HistoryView: View {
                                 .font(.system(size: 16, weight: .semibold, design: .rounded))
                                 .foregroundColor(ink)
                             Spacer()
+                            // Grey, not pink: a per-technique total is the
+                            // least important number here and was competing
+                            // with the streak at equal intensity. 3.74:1.
                             Text(minutesLabel(total.seconds))
-                                .font(.system(size: 15, weight: .medium, design: .rounded))
-                                .foregroundColor(accent)
+                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                                .foregroundColor(ink.opacity(0.7))
                         }
                         .padding(.vertical, 12)
                         .accessibilityElement(children: .combine)
 
-                        if total.id != store.techniqueTotals.last?.id {
-                            Divider().opacity(0.4)
-                        }
+                        Divider().opacity(0.4)
                     }
+
+                    typedSummary(totalText)
+                        .padding(.top, 12)
                 }
-                .padding(.horizontal, 16)
-                .background(card)
+                // The rows carry 12pt of their own, so the card only adds the
+                // remaining 4 at the top to land on the same 16pt inset as
+                // every other card on the screen.
+                .haruCard(EdgeInsets(top: 4, leading: 16, bottom: 16, trailing: 16))
             }
-        }
-    }
-
-    private var reminderSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Toggle(isOn: $reminders.isEnabled) {
-                Text("Daily reminder")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundColor(ink)
-            }
-            .tint(accent)
-
-            if reminders.isEnabled {
-                DatePicker(
-                    selection: Binding(get: { reminders.time }, set: { reminders.time = $0 }),
-                    displayedComponents: .hourAndMinute
-                ) {
-                    Text("Time")
-                        .font(.system(size: 15, weight: .medium, design: .rounded))
-                        .foregroundColor(ink.opacity(0.7))
-                }
-            }
-        }
-        .padding(16)
-        .background(card)
-    }
-
-    @ViewBuilder
-    private var healthSection: some View {
-        if health.isAvailable {
-            VStack(alignment: .leading, spacing: 12) {
-                Text("Apple Health")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundColor(ink)
-
-                Text("Completed sessions are saved to Health as Mindful Minutes.")
-                    .font(.system(size: 14, weight: .medium, design: .rounded))
-                    .foregroundColor(ink.opacity(0.6))
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if healthConnected {
-                    Label {
-                        Text("Connected")
-                            .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    } icon: {
-                        Image(systemName: "checkmark.circle.fill")
-                    }
-                    .foregroundColor(accent)
-                } else {
-                    Button {
-                        health.requestAuthorization { _ in
-                            healthConnected = health.canWrite
-                        }
-                    } label: {
-                        Text("Connect to Health")
-                            .font(.system(size: 15, weight: .semibold, design: .rounded))
-                            .foregroundColor(.white)
-                            .padding(.vertical, 10)
-                            .frame(maxWidth: .infinity)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12).fill(accent)
-                            )
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
-            .background(card)
         }
     }
 
     // MARK: - Helpers
 
-    private var card: some View {
-        RoundedRectangle(cornerRadius: 16)
-            .fill(Color.white)
-            .shadow(color: Color.black.opacity(0.06), radius: 6, x: 0, y: 3)
-    }
-
     private var monthTitle: String {
-        visibleMonth.formatted(.dateTime.month(.wide).year())
+        visibleMonth.formatted(.dateTime.month(.wide))
     }
 
+    private func daysLabel(_ days: Int) -> String {
+        String(localized: "\(days) days")
+    }
+
+    private func sessionsLabel(_ sessions: Int) -> String {
+        String(localized: "\(sessions) sessions")
+    }
+
+    /// The running total, which must be able to read zero.
+    private var totalMinutesLabel: String {
+        String(localized: "\(Int((store.totalSeconds / 60).rounded())) minutes")
+    }
+
+    /// A single technique's time, rounded up so a short session never reads as
+    /// zero minutes against a row that clearly has sessions behind it.
     private func minutesLabel(_ seconds: TimeInterval) -> String {
-        let minutes = max(1, Int((seconds / 60).rounded()))
-        return String(localized: "\(minutes) min")
+        String(localized: "\(max(1, Int((seconds / 60).rounded()))) minutes")
     }
 }
 
