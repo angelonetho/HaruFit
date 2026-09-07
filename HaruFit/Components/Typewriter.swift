@@ -15,22 +15,32 @@ extension String {
 }
 
 struct Typewriter: View {
-    @State private var text: String = ""
+    @State private var text = AttributedString()
     @State private var typingSessionID = UUID()
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    let finalText: String
+    let finalText: AttributedString
 
     init(_ content: String) {
+        self.finalText = AttributedString(content)
+    }
+
+    /// Types out styled text, keeping each run's own font and color as it lands.
+    init(_ content: AttributedString) {
         self.finalText = content
     }
 
+    private func prefix(_ length: Int) -> AttributedString {
+        let end = finalText.index(finalText.startIndex, offsetByCharacters: length)
+        return AttributedString(finalText[finalText.startIndex..<end])
+    }
+
     func type(at position: Int = 0, sessionID: UUID) {
-        if position < finalText.count && sessionID == typingSessionID {
+        if position < finalText.characters.count && sessionID == typingSessionID {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.025) {
                 if sessionID == typingSessionID {
-                    text.append(finalText[position])
+                    text = prefix(position + 1)
                     type(at: position + 1, sessionID: sessionID)
                 }
             }
@@ -50,7 +60,7 @@ struct Typewriter: View {
                     return
                 }
 
-                text = ""
+                text = AttributedString()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                     type(sessionID: typingSessionID)
                 }
@@ -63,7 +73,7 @@ struct Typewriter: View {
                     return
                 }
 
-                text = ""
+                text = AttributedString()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                     type(sessionID: typingSessionID)
                     
