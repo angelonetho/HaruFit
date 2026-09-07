@@ -11,6 +11,10 @@ struct StreakCardComponent: View {
 
     @ObservedObject private var store = StreakStore.shared
 
+    /// Height of the card's content, as designed. The week strip and the
+    /// headline sit inside deliberate breathing room rather than filling it.
+    private static let contentHeight: CGFloat = 202
+
     private var streak: Int { store.currentStreak }
 
     /// Text before the gradient-styled number. Empty in English ("5 day
@@ -25,46 +29,55 @@ struct StreakCardComponent: View {
     }
 
     var body: some View {
-        ZStack(alignment: .center) {
-            Image("StreakCardComponent")
-                .frame(width: 361, height: 234)
-                .offset(y: 4)
-            VStack {
-                HStack {
-                    HStack(alignment: .firstTextBaseline, spacing: 0) {
-                        Text(streakPrefix)
-                            .font(Font.system(size: 24, weight: .semibold, design: .rounded))
-                            .foregroundColor(.haruInk)
-                        Text("\(streak)")
-                            .font(Font.custom("Chillax Bold", size: 24))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    stops: [
-                                        Gradient.Stop(color: Color.haruAccent, location: 0.00),
-                                        Gradient.Stop(color: Color(red: 1, green: 0.67, blue: 0.98), location: 1.00),
-                                    ],
-                                    startPoint: .leading,
-                                    endPoint: .trailing
-                                )
-                            )
-                        Text(daySuffix)
-                            .font(Font.system(size: 24, weight: .semibold, design: .rounded))
-                            .foregroundColor(.haruInk)
-                    }
+        VStack {
+            HStack {
+                headline
 
-                    Spacer()
-                }
-
-                HStack(spacing: 16) {
-                    ForEach(store.weekDays()) { day in
-                        DayCell(day: day)
-                    }
-                }
-                .padding(.vertical, 10)
-
+                Spacer()
             }
-            .padding()
-            .frame(width: 361, height: 234)
+
+            weekStrip
+                .padding(.vertical, 10)
+        }
+        .frame(height: Self.contentHeight)
+        .haruCard(cornerRadius: 16)
+    }
+
+    private var headline: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+            Text(streakPrefix)
+                .font(Font.system(size: 24, weight: .semibold, design: .rounded))
+                .foregroundColor(.haruInk)
+            Text("\(streak)")
+                .font(Font.custom("Chillax Bold", size: 24))
+                .foregroundStyle(
+                    LinearGradient(
+                        stops: [
+                            Gradient.Stop(color: Color.haruAccent, location: 0.00),
+                            Gradient.Stop(color: Color(red: 1, green: 0.67, blue: 0.98), location: 1.00),
+                        ],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+            Text(daySuffix)
+                .font(Font.system(size: 24, weight: .semibold, design: .rounded))
+                .foregroundColor(.haruInk)
+        }
+    }
+
+    /// The seven days are pinned to the card's edges and share the slack
+    /// between them, so the strip stays aligned with the headline on any
+    /// screen width instead of keeping a gap sized for one device.
+    private var weekStrip: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(store.weekDays().enumerated()), id: \.element.id) { index, day in
+                if index > 0 {
+                    Spacer(minLength: 8)
+                }
+
+                DayCell(day: day)
+            }
         }
     }
 }
@@ -103,4 +116,5 @@ private struct DayCell: View {
 
 #Preview {
     StreakCardComponent()
+        .padding(16)
 }
