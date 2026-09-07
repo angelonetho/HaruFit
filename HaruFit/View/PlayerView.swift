@@ -119,13 +119,13 @@ struct PlayerView: View {
                     .overlay(
                         Image(systemName: "minus")
                             .font(.system(size: 18, weight: .black, design: .rounded))
-                            .foregroundColor(value.wrappedValue <= range.lowerBound ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                            .foregroundColor(value.wrappedValue <= range.lowerBound ? Color.haruInk.opacity(0.25) : .haruAccent)
                     )
             }
 
             Text("\(Int(value.wrappedValue))s")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(Color(red: 1, green: 0.53, blue: 0.97))
+                .foregroundStyle(Color.haruAccent)
                 .frame(width: 34)
 
             Button(action: {
@@ -141,7 +141,7 @@ struct PlayerView: View {
                     .overlay(
                         Image(systemName: "plus")
                             .font(.system(size: 18, weight: .black, design: .rounded))
-                            .foregroundColor(value.wrappedValue >= range.upperBound ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                            .foregroundColor(value.wrappedValue >= range.upperBound ? Color.haruInk.opacity(0.25) : .haruAccent)
                     )
             }
         }
@@ -284,7 +284,7 @@ struct PlayerView: View {
                             .overlay(
                                 Image(systemName: "minus")
                                     .font(.system(size: 24, weight: .black, design: .rounded))
-                                    .foregroundColor(cycles == 1 ? Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25) : Color(red: 1, green: 0.53, blue: 0.97))
+                                    .foregroundColor(cycles == 1 ? Color.haruInk.opacity(0.25) : .haruAccent)
                                 
                             )
                     }
@@ -331,7 +331,7 @@ struct PlayerView: View {
                             .overlay(
                                 Image(systemName: "plus")
                                     .font(.system(size: 24, weight: .black, design: .rounded))
-                                    .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                                    .foregroundColor(.haruAccent)
                             )
                     }
                     .opacity(isRunning ? 0 : 1)
@@ -341,7 +341,7 @@ struct PlayerView: View {
                 
                 Text(isRunning ? timerString : formatSecondsToMinutes(previewSeconds))
                     .font(.system(size: 20, weight: .medium, design: .rounded))
-                    .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                    .foregroundColor(.haruAccent)
             }
             
             Spacer(minLength: 8)

@@ -82,7 +82,7 @@ struct HomeView: View {
                                     Text("History")
                                         .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 }
-                                .foregroundColor(Color(red: 1, green: 0.53, blue: 0.97))
+                                .foregroundColor(.haruAccent)
                             }
                             .accessibilityLabel(Text("Your practice history"))
                         }
