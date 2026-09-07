@@ -146,8 +146,15 @@ struct HomeView: View {
                     .opacity(opacity)
                 }
                 .padding(16)
+                // Sized here rather than on the scroll view: the scroll view
+                // clips at its own bounds, and the greeting pill is drawn
+                // beyond the leading edge so it can slide in from off-screen.
+                // Keeping the scroll view full width lets that overflow run
+                // off the screen, while the column itself stays centered.
+                .phoneSizedContent(limitHeight: false)
+                .frame(maxWidth: .infinity)
                 .onAppear() {
-                    
+
                     AmbientSoundStore.shared.startIfEnabled()
 
                     withAnimation(.easeInOut(duration: 0.7)) {
@@ -162,10 +169,10 @@ struct HomeView: View {
                         }
                     }
                 }
-                
+
             }
-            .phoneSizedContent(limitHeight: false)
-            
+            .frame(maxWidth: .infinity)
+
             ScrollEdgeFade()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
