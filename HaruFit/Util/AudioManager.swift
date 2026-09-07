@@ -13,6 +13,11 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     static let shared = AudioManager()
 
     private var audioPlayer: AVAudioPlayer
+
+    /// Whether the background track is meant to be playing. Returning to the
+    /// foreground used to resume it unconditionally, which restarted it in the
+    /// middle of a session and undid the user turning it off.
+    private var shouldPlayBGM = false
     private var sfxPlayers: [AVAudioPlayer] = []
     private var specialSFXPlayer: AVAudioPlayer
     private var tickPlayer: AVAudioPlayer
@@ -45,6 +50,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
             object: nil,
             queue: .main
         ) { _ in
+            guard self.shouldPlayBGM else { return }
             self.audioPlayer.play()
         }
     }
@@ -57,6 +63,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
         
         do {
             try audioPlayer = AVAudioPlayer(contentsOf: url)
+            shouldPlayBGM = true
             audioPlayer.play()
             audioPlayer.numberOfLoops = -1
             
@@ -95,6 +102,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
     
     func stopBGM(duration: TimeInterval = 2.0) {
+        shouldPlayBGM = false
         var steps = 30
         let interval = duration / Double(steps)
         
