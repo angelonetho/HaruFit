@@ -223,30 +223,14 @@ struct PlayerView: View {
             
             ZStack {
                 HStack() {
-                    Button(action: {
+                    Spacer()
+
+                    CloseButton(accessibilityLabel: "Close session") {
                         withAnimation(.easeInOut(duration: 0.4)) {
                             presentPlayer = false
-                            
-                            AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_cute_fluttered_impact")
-                            UIImpactFeedbackGenerator(style: .soft).impactOccurred()
-                            
                             runner?.stop()
                         }
-                    }) {
-                        Image("SmallButton")
-                            .resizable()
-                            .frame(width: 48, height: 48)
-                            .padding(.bottom, -8)
-                            .overlay(
-                                Image(systemName: "xmark")
-                                    .font(.system(size: 16, weight: .medium, design: .rounded))
-                                    .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.50))
-                                
-                            )
                     }
-                    .accessibilityLabel(Text("Close session"))
-                    
-                    Spacer()
                 }
                 
                 Text(title)
