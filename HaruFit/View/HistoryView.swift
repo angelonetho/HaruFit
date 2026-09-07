@@ -17,8 +17,6 @@ struct HistoryView: View {
 
     @State private var visibleMonth = Date()
 
-    private let ink = Color(red: 0.31, green: 0.31, blue: 0.31)
-    private let accent = Color.haruAccent
 
     private let daySize: CGFloat = 32
 
@@ -54,7 +52,7 @@ struct HistoryView: View {
         HStack {
             Text("History")
                 .font(.system(size: 32, weight: .bold, design: .rounded))
-                .foregroundColor(ink)
+                .foregroundColor(.haruInk)
 
             Spacer()
 
@@ -65,7 +63,7 @@ struct HistoryView: View {
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
             .font(.system(size: 24, weight: .semibold, design: .rounded))
-            .foregroundColor(ink)
+            .foregroundColor(.haruInk)
     }
 
     // MARK: - Calendar
@@ -73,18 +71,18 @@ struct HistoryView: View {
     private var calendar: some View {
         VStack(spacing: 16) {
             HStack {
-                monthButton(months: -1, flipped: true, enabled: canShowPreviousMonth)
+                monthButton(months: -1, enabled: canShowPreviousMonth)
                     .accessibilityLabel(Text("Previous month"))
 
                 Spacer()
 
                 Text(monthTitle)
                     .font(.system(size: 24, weight: .semibold, design: .rounded))
-                    .foregroundColor(ink)
+                    .foregroundColor(.haruInk)
 
                 Spacer()
 
-                monthButton(months: 1, flipped: false, enabled: canShowNextMonth)
+                monthButton(months: 1, enabled: canShowNextMonth)
                     .accessibilityLabel(Text("Next month"))
             }
 
@@ -92,7 +90,7 @@ struct HistoryView: View {
                 ForEach(Array(store.weekdaySymbols.enumerated()), id: \.offset) { _, symbol in
                     Text(symbol)
                         .font(.system(size: 24, weight: .black, design: .rounded))
-                        .foregroundColor(ink.opacity(0.5))
+                        .foregroundColor(Color.haruInk.opacity(0.5))
                         .frame(maxWidth: .infinity)
                 }
             }
@@ -129,7 +127,7 @@ struct HistoryView: View {
         ) == .orderedDescending
     }
 
-    private func monthButton(months: Int, flipped: Bool, enabled: Bool) -> some View {
+    private func monthButton(months: Int, enabled: Bool) -> some View {
         Button {
             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
             AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
@@ -140,7 +138,7 @@ struct HistoryView: View {
             Image("PinkArrow")
                 .resizable()
                 .frame(width: 15, height: 25)
-                .rotationEffect(.degrees(flipped ? 180 : 0))
+                .rotationEffect(.degrees(months < 0 ? 180 : 0))
                 .grayscale(enabled ? 0 : 1)
                 .opacity(enabled ? 1 : 0.35)
                 .frame(width: 44, height: 44)
@@ -161,12 +159,12 @@ struct HistoryView: View {
                     // A flat, near-invisible slot. The bevelled grey asset put
                     // 30 opaque pucks on the card and left its own numeral at
                     // ~1.9:1 contrast — heavy in bulk and unreadable up close.
-                    Circle().fill(ink.opacity(0.06))
+                    Circle().fill(Color.haruInk.opacity(0.06))
                 }
 
                 Text("\(day.dayNumber)")
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundColor(day.isCompleted ? .white : ink.opacity(0.75))
+                    .foregroundColor(day.isCompleted ? .white : Color.haruInk.opacity(0.75))
             }
         }
         // Neighbouring months keep the grid six weeks tall without an empty
@@ -175,11 +173,11 @@ struct HistoryView: View {
         .frame(width: daySize, height: daySize)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilityLabel(for: day))
+        .accessibilityLabel(label(for: day))
         .accessibilityHidden(day.date == nil)
     }
 
-    private func accessibilityLabel(for day: MonthDay) -> Text {
+    private func label(for day: MonthDay) -> Text {
         guard let date = day.date else { return Text("") }
         let formatted = date.formatted(date: .long, time: .omitted)
         return day.isCompleted
@@ -205,7 +203,7 @@ struct HistoryView: View {
             // Caption scale: the sentence closes the card, so it should read
             // lighter than the content it is summarising.
             .font(.system(size: 17, weight: .medium, design: .rounded))
-            .foregroundColor(ink.opacity(0.8))
+            .foregroundColor(Color.haruInk.opacity(0.8))
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -213,7 +211,7 @@ struct HistoryView: View {
     /// Closes the calendar: the pink run above it, said in words.
     private var streakText: AttributedString {
         let days = daysLabel(store.longestStreak)
-        return highlighting(String(localized: "Your longest streak is \(days)."), [days])
+        return highlighting(String(localized: "Your longest streak is \(days)."), emphasising: [days])
     }
 
     /// Closes the technique list: the sum of the rows above it. "In total"
@@ -223,15 +221,15 @@ struct HistoryView: View {
         let sessions = sessionsLabel(store.totalSessions)
         return highlighting(
             String(localized: "In total, you've breathed for \(minutes) across \(sessions)."),
-            [minutes, sessions]
+            emphasising: [minutes, sessions]
         )
     }
 
-    private func highlighting(_ sentence: String, _ parts: [String]) -> AttributedString {
+    private func highlighting(_ sentence: String, emphasising parts: [String]) -> AttributedString {
         var text = AttributedString(sentence)
         for part in parts {
             guard let range = text.range(of: part) else { continue }
-            text[range].foregroundColor = accent
+            text[range].foregroundColor = .haruAccent
             text[range].font = .system(size: 17, weight: .bold, design: .rounded)
         }
         return text
@@ -245,10 +243,10 @@ struct HistoryView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("No sessions yet")
                         .font(.system(size: 16, weight: .semibold, design: .rounded))
-                        .foregroundColor(ink)
+                        .foregroundColor(.haruInk)
                     Text("Breathe once and your history starts here.")
                         .font(.system(size: 14, weight: .medium, design: .rounded))
-                        .foregroundColor(ink.opacity(0.6))
+                        .foregroundColor(Color.haruInk.opacity(0.6))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .haruCard()
@@ -258,14 +256,14 @@ struct HistoryView: View {
                         HStack {
                             Text(total.title)
                                 .font(.system(size: 16, weight: .semibold, design: .rounded))
-                                .foregroundColor(ink)
+                                .foregroundColor(.haruInk)
                             Spacer()
                             // Grey, not pink: a per-technique total is the
                             // least important number here and was competing
                             // with the streak at equal intensity. 3.74:1.
                             Text(minutesLabel(total.seconds))
                                 .font(.system(size: 16, weight: .bold, design: .rounded))
-                                .foregroundColor(ink.opacity(0.7))
+                                .foregroundColor(Color.haruInk.opacity(0.7))
                         }
                         .padding(.vertical, 12)
                         .accessibilityElement(children: .combine)

@@ -2,10 +2,8 @@
 //  HaruTimePicker.swift
 //  HaruFit
 //
-//  A time field in the app's own language: a capsule showing the time, with
-//  the system's compact DatePicker laid invisibly over it. The popup, the
-//  keyboard entry and the accessibility all stay native; only the chrome is
-//  ours.
+//  A time field in the app's own language: the value on the app's surface,
+//  opening the system's wheel in a popover.
 //
 
 import SwiftUI
@@ -14,18 +12,16 @@ struct HaruTimePicker: View {
 
     @Binding var time: Date
 
-    /// Set to line the capsule up with another control in the same card.
+    /// Set to line the field up with another control in the same card.
     var width: CGFloat?
 
     @State private var isPresented = false
-
-    private let ink = Color(red: 0.31, green: 0.31, blue: 0.31)
 
     var body: some View {
         HStack {
             Text("Time")
                 .font(.system(size: 16, weight: .medium, design: .rounded))
-                .foregroundColor(ink.opacity(0.7))
+                .foregroundColor(Color.haruInk.opacity(0.7))
 
             Spacer()
 
@@ -34,7 +30,7 @@ struct HaruTimePicker: View {
                 AudioManager.shared.playSFX(named: "ESM_HCGUI_fx_select_click_bright_glass_double_tap")
                 isPresented = true
             } label: {
-                capsule
+                valueField
             }
             .accessibilityLabel(Text("Time"))
             .accessibilityValue(Text(display))
@@ -55,12 +51,12 @@ struct HaruTimePicker: View {
         time.formatted(date: .omitted, time: .shortened)
     }
 
-    private var capsule: some View {
+    private var valueField: some View {
         Text(display)
             .font(.system(size: 17, weight: .semibold, design: .rounded))
             // Quieter than full ink without dropping to the 0.5 of the close
             // glyph — this is the setting's value, not an icon.
-            .foregroundColor(ink.opacity(0.7))
+            .foregroundColor(Color.haruInk.opacity(0.7))
             .frame(width: width, height: 32)
             .padding(.horizontal, width == nil ? 18 : 0)
             .background(StickerSurface(shape: RoundedRectangle(cornerRadius: 16), fill: .haruSlot))

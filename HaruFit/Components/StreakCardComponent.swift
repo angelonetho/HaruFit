@@ -34,13 +34,13 @@ struct StreakCardComponent: View {
                     HStack(alignment: .firstTextBaseline, spacing: 0) {
                         Text(streakPrefix)
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            .foregroundColor(.haruInk)
                         Text("\(streak)")
                             .font(Font.custom("Chillax Bold", size: 24))
                             .foregroundStyle(
                                 LinearGradient(
                                     stops: [
-                                        Gradient.Stop(color: Color(red: 1, green: 0.53, blue: 0.97), location: 0.00),
+                                        Gradient.Stop(color: Color.haruAccent, location: 0.00),
                                         Gradient.Stop(color: Color(red: 1, green: 0.67, blue: 0.98), location: 1.00),
                                     ],
                                     startPoint: .leading,
@@ -49,7 +49,7 @@ struct StreakCardComponent: View {
                             )
                         Text(daySuffix)
                             .font(Font.system(size: 24, weight: .semibold, design: .rounded))
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            .foregroundColor(.haruInk)
                     }
 
                     Spacer()
@@ -81,7 +81,7 @@ private struct DayCell: View {
             Text(day.label)
                 .font(Font.system(size: 24, weight: .black, design: .rounded))
                 .foregroundColor(
-                    Color(red: 0.31, green: 0.31, blue: 0.31)
+                    Color.haruInk
                         .opacity(day.isToday ? 1.0 : 0.5)
                 )
 

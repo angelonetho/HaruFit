@@ -21,7 +21,7 @@ struct CloseButton: View {
         } label: {
             Image(systemName: "xmark")
                 .font(.system(size: 20, weight: .black, design: .rounded))
-                .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.5))
+                .foregroundColor(Color.haruInk.opacity(0.5))
                 .frame(width: 52, height: 52)
                 .background(CardContainer(cornerRadius: 16))
         }

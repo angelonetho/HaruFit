@@ -91,7 +91,7 @@ struct HomeView: View {
                                 .font(
                                     Font.system(size: 24, weight: .semibold, design: .rounded)
                                 )
-                                .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                                .foregroundColor(.haruInk)
 
                             Spacer()
 
@@ -124,7 +124,7 @@ struct HomeView: View {
                             .font(
                                 Font.system(size: 24, weight: .semibold, design: .rounded)
                             )
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            .foregroundColor(.haruInk)
                             .padding(.horizontal, 5)
                         
                         LazyVStack(spacing: 16) {

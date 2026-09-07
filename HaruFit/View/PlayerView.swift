@@ -101,7 +101,7 @@ struct PlayerView: View {
         HStack(spacing: 16) {
             Text(label)
                 .font(.system(size: 16, weight: .semibold, design: .rounded))
-                .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                .foregroundStyle(Color.haruInk)
                 .frame(width: 96, alignment: .leading)
 
             Spacer()
@@ -250,7 +250,7 @@ struct PlayerView: View {
                     .font(
                         Font.system(size: 32, weight: .bold, design: .rounded)
                     )
-                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                    .foregroundStyle(Color.haruInk)
                 
             }
             .padding(24)
@@ -264,7 +264,7 @@ struct PlayerView: View {
                 
                 Text(currentPhaseString)
                     .font(.system(size: 24, weight: .medium, design: .rounded))
-                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                    .foregroundStyle(Color.haruInk)
                 
                 HStack(spacing: 24) {
                     Button(action: {
@@ -295,7 +295,7 @@ struct PlayerView: View {
                             .opacity(circleOpacity)
                         
                         Circle()
-                            .strokeBorder(Color(red: 1, green: 0.53, blue: 0.97, opacity: 0.5), lineWidth: 2)
+                            .strokeBorder(Color.haruAccent.opacity(0.5), lineWidth: 2)
                             .frame(width: maxCircleSize, height: maxCircleSize)
                     }
                     .frame(width: maxCircleSize, height: maxCircleSize)
@@ -357,13 +357,13 @@ struct PlayerView: View {
                             HStack(alignment: .center ,spacing: 8) {
                                 Image(systemName: "info.circle")
                                     .font(.system(size: 30, weight: .medium, design: .rounded))
-                                    .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31).opacity(0.25))
+                                    .foregroundColor(Color.haruInk.opacity(0.25))
                                 Typewriter(technique.patternText)
                                     .font(
                                         Font.system(size: 14, weight: .medium, design: .rounded)
                                     )
                                     .multilineTextAlignment(.leading)
-                                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                                    .foregroundStyle(Color.haruInk)
                             }.padding(8)
                         )
                         .transition(.opacity)

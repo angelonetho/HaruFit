@@ -40,14 +40,14 @@ struct ContentCardComponent: View {
                         .font(
                             Font.custom("Chillax Semibold", size: 16)
                         )
-                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                        .foregroundColor(.haruInk)
                     
                     Text(description)
                         .multilineTextAlignment(.leading)
                         .font(
                             Font.system(size: 13, weight: .medium, design: .rounded)
                         )
-                        .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                        .foregroundColor(.haruInk)
                 }
                 // Absorb the horizontal slack so the image pins left and the
                 // arrow pins right; without this the whole row centers and

@@ -19,8 +19,6 @@ struct SettingsView: View {
 
     @State private var healthConnected = HealthKitManager.shared.canWrite
 
-    private let ink = Color.haruInk
-    private let accent = Color.haruAccent
 
     /// Shared by the reminder switch and the time field so the two controls in
     /// that card line up on both edges. Wide enough for a 12-hour time.
@@ -60,7 +58,7 @@ struct SettingsView: View {
         HStack {
             Text("Settings")
                 .font(.system(size: 32, weight: .bold, design: .rounded))
-                .foregroundColor(ink)
+                .foregroundColor(.haruInk)
 
             Spacer()
 
@@ -71,14 +69,14 @@ struct SettingsView: View {
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
             .font(.system(size: 24, weight: .semibold, design: .rounded))
-            .foregroundColor(ink)
+            .foregroundColor(.haruInk)
     }
 
     private var soundSection: some View {
         Toggle(isOn: $ambient.isEnabled) {
             Text("Background music")
                 .font(.system(size: 16, weight: .medium, design: .rounded))
-                .foregroundColor(ink)
+                .foregroundColor(.haruInk)
         }
         .toggleStyle(HaruToggleStyle(trackWidth: Self.controlWidth))
         .haruCard()
@@ -89,7 +87,7 @@ struct SettingsView: View {
             Toggle(isOn: $reminders.isEnabled) {
                 Text("Remind me to breathe")
                     .font(.system(size: 16, weight: .medium, design: .rounded))
-                    .foregroundColor(ink)
+                    .foregroundColor(.haruInk)
             }
             .toggleStyle(HaruToggleStyle(trackWidth: Self.controlWidth))
 
@@ -112,7 +110,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Completed sessions are saved to Health as Mindful Minutes.")
                         .font(.system(size: 16, weight: .medium, design: .rounded))
-                        .foregroundColor(ink.opacity(0.6))
+                        .foregroundColor(Color.haruInk.opacity(0.6))
                         .fixedSize(horizontal: false, vertical: true)
 
                     if healthConnected {
@@ -122,7 +120,7 @@ struct SettingsView: View {
                         } icon: {
                             Image(systemName: "checkmark.circle.fill")
                         }
-                        .foregroundColor(accent)
+                        .foregroundColor(.haruAccent)
                     } else {
                         Button {
                             UIImpactFeedbackGenerator(style: .soft).impactOccurred()
@@ -159,7 +157,7 @@ struct SettingsView: View {
         // 0.8 rather than the lighter grey a footer usually gets: at 13pt this
         // is small text, which needs 4.5:1. This measures 4.81:1.
         .font(.system(size: 13, weight: .medium, design: .rounded))
-        .foregroundColor(ink.opacity(0.8))
+        .foregroundColor(Color.haruInk.opacity(0.8))
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
