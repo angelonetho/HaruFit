@@ -28,7 +28,7 @@ struct SessionEndingView: View {
                                 Font.system(size: 24, weight: .medium, design: .rounded)
                             )
                             .multilineTextAlignment(.leading)
-                            .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            .foregroundStyle(Color.haruInk)
                     )
                 
                 Text("Tap to continue…")
@@ -36,8 +36,9 @@ struct SessionEndingView: View {
                         Font.system(size: 16, weight: .medium, design: .rounded)
                     )
                     .multilineTextAlignment(.leading)
-                    .foregroundStyle(Color(red: 0.31, green: 0.31, blue: 0.31))
+                    .foregroundStyle(Color.haruInk)
             }
+            .phoneSizedContent()
             
         }
         .onTapGesture {

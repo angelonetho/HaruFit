@@ -17,8 +17,8 @@ struct WelcomeCardPillComponent: View {
             Image("Pill")
                 .shadow(
                     color: glow
-                    ? Color(red: 1, green: 0.53, blue: 0.97).opacity(0.5)
-                    : Color(red: 1, green: 0.53, blue: 0.97).opacity(0.25),
+                    ? Color.haruAccent.opacity(0.5)
+                    : Color.haruAccent.opacity(0.25),
                     radius: glow ? 4 : 0.5,
                     x: 0, y: 0
                 )
@@ -28,7 +28,7 @@ struct WelcomeCardPillComponent: View {
                         Text(message)
                             .font(Font.custom("Chillax Medium", size: 20))
                             .multilineTextAlignment(.trailing)
-                            .foregroundColor(Color(red: 0.31, green: 0.31, blue: 0.31))
+                            .foregroundColor(.haruInk)
                             .frame(alignment: .trailing)
                             .padding()
                             .background(

@@ -13,6 +13,16 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     static let shared = AudioManager()
 
     private var audioPlayer: AVAudioPlayer
+
+    /// Whether the background track is meant to be playing. Returning to the
+    /// foreground used to resume it unconditionally, which restarted it in the
+    /// middle of a session and undid the user turning it off.
+    private var shouldPlayBGM = false
+
+    /// The running fade, held so it can be cancelled. A fade that outlives the
+    /// player it was fading will silence and stop whichever player replaced it.
+    private var bgmFade: Timer?
+    private var currentBGM: String?
     private var sfxPlayers: [AVAudioPlayer] = []
     private var specialSFXPlayer: AVAudioPlayer
     private var tickPlayer: AVAudioPlayer
@@ -45,6 +55,7 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
             object: nil,
             queue: .main
         ) { _ in
+            guard self.shouldPlayBGM else { return }
             self.audioPlayer.play()
         }
     }
@@ -54,21 +65,29 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
             print("Audio file not found")
             return
         }
-        
+
+        bgmFade?.invalidate()
+        bgmFade = nil
+        shouldPlayBGM = true
+
+        // Repeated calls for the track already playing must not restart it from
+        // the top; they only need to undo a fade that was in progress.
+        if currentBGM == named, audioPlayer.isPlaying {
+            audioPlayer.volume = 1.0
+            return
+        }
+
         do {
-            try audioPlayer = AVAudioPlayer(contentsOf: url)
-            audioPlayer.play()
+            audioPlayer = try AVAudioPlayer(contentsOf: url)
             audioPlayer.numberOfLoops = -1
-            
+            audioPlayer.volume = 1.0
+            audioPlayer.play()
+            currentBGM = named
         } catch {
             print("Error playing sound: \(error.localizedDescription)")
         }
-        
-        
     }
-    
 
-    
     func playSFX(named: String) {
         guard let url = Bundle.main.url(forResource: named, withExtension: "wav") else {
             print("Audio file not found")
@@ -95,22 +114,43 @@ class AudioManager: NSObject, AVAudioPlayerDelegate {
     }
     
     func stopBGM(duration: TimeInterval = 2.0) {
-        var steps = 30
-        let interval = duration / Double(steps)
-        
-        Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { timer in
-            let newVolume = max(0, self.audioPlayer.volume - Float(1.0 / Float(steps)))
-            self.audioPlayer.volume = newVolume
-            steps-=1
-            
-            if steps<=0{
+        shouldPlayBGM = false
+        bgmFade?.invalidate()
+        bgmFade = nil
+
+        let player = audioPlayer
+        guard player.isPlaying, duration > 0 else {
+            player.stop()
+            player.volume = 1.0
+            currentBGM = nil
+            return
+        }
+
+        let steps = 30
+        let stepVolume = player.volume / Float(steps)
+        var remaining = steps
+
+        bgmFade = Timer.scheduledTimer(withTimeInterval: duration / Double(steps), repeats: true) { [weak self] timer in
+            // If the track was restarted mid-fade, `audioPlayer` is a different
+            // instance and this timer has no business touching it.
+            guard let self, player === self.audioPlayer else {
                 timer.invalidate()
-                self.audioPlayer.stop()
-                self.audioPlayer.volume = 1.0
+                return
+            }
+
+            remaining -= 1
+            player.volume = max(0, player.volume - stepVolume)
+
+            if remaining <= 0 {
+                timer.invalidate()
+                self.bgmFade = nil
+                player.stop()
+                player.volume = 1.0
+                self.currentBGM = nil
             }
         }
     }
-    
+
     func playSpecialSFX(named: String, duration: TimeInterval, fadeOutDuration: TimeInterval = 1) {
         guard let url = Bundle.main.url(forResource: named, withExtension: "wav") else {
             print("Audio file not found")

@@ -17,7 +17,7 @@ struct NamePromptView: View {
     @State private var draft: String = ""
     @FocusState private var isFieldFocused: Bool
 
-    private let inkColor = Color(red: 0.31, green: 0.31, blue: 0.31)
+    private let inkColor = Color.haruInk
     private let hintColor = Color(white: 0.72)
 
     var body: some View {
