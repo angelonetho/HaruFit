@@ -9,7 +9,7 @@
 ![HealthKit](https://img.shields.io/badge/HealthKit-Mindful%20Minutes-FF2D55?logo=apple&logoColor=white)
 ![Idiomas](https://img.shields.io/badge/idiomas-EN%20%7C%20pt--BR-FF87F7)
 
-<!-- TODO: gravar docs/media/hero.gif e descomentar: ![HaruFit](docs/media/hero.gif) -->
+![HaruFit](docs/media/hero.gif)
 
 </div>
 
